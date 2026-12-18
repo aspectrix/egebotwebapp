@@ -1,0 +1,4567 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+>
+<meta name="theme-color" content="#080e1d">
+<title>EgeBot Studio — Навигатор поступления</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    --bg: #070c19;
+    --panel: rgba(17, 27, 48, .89);
+    --panel2: #15213a;
+    --line: rgba(155, 184, 255, .14);
+    --text: #ecf3ff;
+    --muted: #91a4c6;
+    --cyan: #45d9ff;
+    --green: #42e6aa;
+    --blue: #649aff;
+    --amber: #ffbd62;
+    --red: #ff6a83;
+    --purple: #a68bff;
+    --radius: 20px;
+    --shadow: 0 16px 50px rgba(0, 0, 0, .22);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 12% 0%, #10274a 0%, transparent 42%),
+        radial-gradient(ellipse at 95% 30%, #211943 0%, transparent 38%),
+        var(--bg);
+    background-attachment: fixed;
+    color: var(--text);
+    font: 14px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Arial, sans-serif;
+    min-height: 100vh;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+button, input, select {
+    color: var(--text);
+    border: 1px solid var(--line);
+    background: #111d34;
+    border-radius: 12px;
+    padding: 11px 14px;
+    min-width: 0;
+}
+
+button {
+    transition: transform .16s, background .16s, border-color .16s;
+    font-weight: 600;
+}
+
+button:hover:not(:disabled) {
+    background: #21365b;
+    border-color: #4c78ae;
+    transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+    transform: scale(.98);
+}
+
+button:disabled {
+    opacity: .42;
+    cursor: not-allowed;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible,
+summary:focus-visible, a:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+input[type="range"] {
+    width: 100%;
+    padding: 0;
+    accent-color: var(--cyan);
+    cursor: ew-resize;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--cyan);
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+}
+
+input[type="search"] {
+    width: 100%;
+}
+
+input::placeholder {
+    color: #7389ac;
+}
+
+a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+h1 {
+    font-size: 23px;
+    letter-spacing: -.7px;
+}
+
+h2 {
+    font-size: 19px;
+    letter-spacing: -.35px;
+}
+
+h3 {
+    font-size: 16px;
+}
+
+small, .muted {
+    color: var(--muted);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.app {
+    max-width: 1460px;
+    margin: auto;
+    padding: 18px 24px 60px;
+}
+
+.flex {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.between {
+    justify-content: space-between;
+}
+
+.grow {
+    flex: 1;
+    min-width: 0;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.primary {
+    background: linear-gradient(120deg, #2869cb, #684ce5);
+    border-color: #6685ff;
+    color: white;
+}
+
+.primary:hover:not(:disabled) {
+    background: linear-gradient(120deg, #347ce4, #795cf3);
+}
+
+.success {
+    background: rgba(66, 230, 170, .10);
+    border-color: rgba(66, 230, 170, .35);
+    color: var(--green);
+}
+
+.danger {
+    color: var(--red);
+}
+
+.icon {
+    padding: 8px 12px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    font-size: 12px;
+    white-space: normal;
+    background: #142039;
+    color: var(--muted);
+}
+
+.green {
+    color: var(--green);
+}
+
+.blue {
+    color: var(--blue);
+}
+
+.amber {
+    color: var(--amber);
+}
+
+.red {
+    color: var(--red);
+}
+
+.cyan {
+    color: var(--cyan);
+}
+
+.brand {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+    width: 47px;
+    height: 47px;
+    border-radius: 15px;
+    font-size: 25px;
+    font-weight: 900;
+    background: linear-gradient(145deg, #38caff, #6247f5);
+    box-shadow: 0 0 24px #3d87ff44;
+}
+
+header {
+    margin-bottom: 18px;
+}
+
+.source-line {
+    margin: 10px 0 0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.control-bar {
+    position: sticky;
+    z-index: 20;
+    top: 8px;
+    background: rgba(13, 23, 43, .96);
+    max-height: 60vh;
+    overflow: auto;
+    scrollbar-width: thin;
+}
+
+.score {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--cyan);
+    text-shadow: 0 0 22px #45d9ff40;
+    font-variant-numeric: tabular-nums;
+}
+
+.switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #c4d3ee;
+    cursor: pointer;
+}
+
+.subjects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.subject {
+    padding: 13px;
+    border-radius: 15px;
+    background: #0c172b;
+    border: 1px solid #233854;
+}
+
+.subject strong {
+    font-size: 13px;
+}
+
+.subject-value {
+    width: 62px;
+    padding: 5px;
+    text-align: center;
+    color: var(--cyan);
+    font-weight: 800;
+}
+
+.remove-subject {
+    border: 0;
+    color: var(--muted);
+    padding: 3px 7px;
+    font-size: 18px;
+    background: transparent;
+}
+
+.subject input[type="range"] {
+    margin-top: 14px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 2fr;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.filters select {
+    width: 100%;
+}
+
+.university-picker {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #111d34;
+    padding: 10px 14px;
+}
+
+summary {
+    cursor: pointer;
+}
+
+.university-options {
+    padding: 12px 0 0;
+    display: grid;
+    gap: 9px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.nav button {
+    flex: 1;
+    color: var(--muted);
+    padding: 15px;
+    background: #0e182c;
+}
+
+.nav button.active {
+    color: var(--cyan);
+    background: linear-gradient(120deg, #14335a, #20254b);
+    border-color: #3d8dcb;
+    box-shadow: inset 0 -3px 0 var(--cyan);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 0 0 16px;
+}
+
+.stat {
+    background: linear-gradient(135deg, #13223e, #10192d);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 17px;
+}
+
+.stat b {
+    display: block;
+    font-size: 29px;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+}
+
+.chart-container {
+    position: relative;
+    margin-top: 14px;
+}
+
+#radarCanvas {
+    width: 100%;
+    display: block;
+    touch-action: pan-y;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.group {
+    margin-top: 23px;
+}
+
+.group-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px 4px;
+}
+
+.program {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 135px 146px;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: #101b30;
+    margin-bottom: 9px;
+    transition: border-color .2s, background .2s;
+    cursor: pointer;
+}
+
+.program:hover {
+    background: #152642;
+    border-color: #41729b;
+}
+
+.program.ok {
+    border-left: 3px solid var(--green);
+}
+
+.program.noscore {
+    border-left: 3px solid var(--blue);
+}
+
+.program.check {
+    border-left: 3px solid var(--amber);
+}
+
+.program h3 {
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+.program-meta {
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.program-score {
+    text-align: center;
+}
+
+.program-score strong {
+    display: block;
+    font-size: 22px;
+}
+
+.program-score small {
+    display: block;
+}
+
+.empty {
+    padding: 36px 15px;
+    text-align: center;
+    color: var(--muted);
+}
+
+#galaxyScene {
+    height: clamp(410px, 68vh, 790px);
+    position: relative;
+    border-radius: 17px;
+    overflow: hidden;
+    background: radial-gradient(ellipse, #111d3a, #030611 75%);
+    margin-top: 15px;
+    border: 1px solid var(--line);
+}
+
+#galaxyScene canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+.galaxy-caption {
+    position: absolute;
+    bottom: 13px;
+    left: 13px;
+    right: 13px;
+    text-align: center;
+    color: #9cb0d1;
+    pointer-events: none;
+    font-size: 12px;
+}
+
+.sim-card {
+    display: grid;
+    grid-template-columns: 45px minmax(0, 1fr) 120px auto;
+    gap: 13px;
+    align-items: center;
+    padding: 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #101d34;
+    transition: background .3s, border-color .3s;
+}
+
+.sim-card[draggable="true"] {
+    cursor: grab;
+}
+
+.sim-card.admitted {
+    border-color: var(--green);
+    background: #12372f;
+    box-shadow: 0 0 20px #42e6aa13;
+}
+
+.sim-card.lost {
+    border-color: var(--red);
+    background: #3d1e30;
+    animation: pulse .45s 2;
+}
+
+@keyframes pulse {
+    50% { box-shadow: 0 0 25px #ff6a8340; }
+}
+
+.priority {
+    display: grid;
+    place-items: center;
+    background: #203554;
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+progress {
+    width: 100%;
+    height: 12px;
+    accent-color: var(--cyan);
+    margin: 12px 0;
+}
+
+#simLog {
+    max-height: 215px;
+    overflow: auto;
+    font-size: 13px;
+}
+
+.log-entry {
+    border-bottom: 1px solid var(--line);
+    padding: 8px 0;
+}
+
+.notice {
+    padding: 12px 15px;
+    border: 1px solid #ffbd6230;
+    background: #ffbd620b;
+    color: #e6c38f;
+    border-radius: 12px;
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+dialog {
+    background: #101b30;
+    color: var(--text);
+    border: 1px solid #2b4261;
+    border-radius: 22px;
+    width: min(560px, calc(100% - 24px));
+    padding: 22px;
+    max-height: 90dvh;
+    overflow: auto;
+    box-shadow: 0 30px 120px #0009;
+}
+
+dialog::backdrop {
+    background: #020611b8;
+    backdrop-filter: blur(5px);
+}
+
+#detailDialog {
+    margin: 0 0 0 auto;
+    height: 100dvh;
+    max-height: 100dvh;
+    width: min(520px, 100%);
+    border-radius: 22px 0 0 22px;
+    padding: 24px;
+}
+
+#detailDialog[open] {
+    animation: slide .23s ease-out;
+}
+
+@keyframes slide {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+.detail-block {
+    padding: 15px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: #0c172b;
+    margin-top: 13px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.detail-block h3 {
+    margin-bottom: 8px;
+}
+
+.detail-title {
+    font-size: 23px;
+    margin: 15px 0;
+}
+
+.detail-actions {
+    position: sticky;
+    bottom: 0;
+    padding: 15px 0;
+    background: #101b30;
+}
+
+.detail-actions button {
+    width: 100%;
+}
+
+.link-button {
+    display: inline-block;
+    border: 1px solid #45d9ff55;
+    padding: 10px 13px;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+#whatIfList {
+    display: grid;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.what-if {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+}
+
+#tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 50;
+    padding: 10px 13px;
+    border: 1px solid #3d719c;
+    border-radius: 12px;
+    background: #0a152af5;
+    box-shadow: var(--shadow);
+    max-width: min(320px, 85vw);
+    font-size: 13px;
+    white-space: pre-line;
+}
+
+#toast {
+    position: fixed;
+    z-index: 100;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #203453;
+    border: 1px solid #4977a8;
+    border-radius: 14px;
+    padding: 13px 20px;
+    max-width: 90vw;
+    box-shadow: var(--shadow);
+    pointer-events: none;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 35px;
+    color: var(--muted);
+}
+
+@media (max-width: 800px) {
+    .app {
+        padding: 12px 12px 40px;
+    }
+
+    .panel {
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filters input {
+        grid-column: 1 / -1;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 12px;
+    }
+
+    .stat b {
+        font-size: 25px;
+    }
+
+    .nav {
+        gap: 5px;
+    }
+
+    .nav button {
+        font-size: 12px;
+        padding: 12px 5px;
+    }
+
+    .program {
+        grid-template-columns: 1fr auto;
+        padding: 13px;
+        gap: 10px;
+    }
+
+    .program > div:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .program-score {
+        text-align: left;
+    }
+
+    .program-score strong {
+        font-size: 19px;
+    }
+
+    .sim-card {
+        grid-template-columns: 38px 1fr;
+    }
+
+    .sim-card > :nth-child(3) {
+        grid-column: 2;
+    }
+
+    .sim-card > :nth-child(4) {
+        grid-column: 2;
+    }
+
+    .control-bar {
+        top: 4px;
+        max-height: 52dvh;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .score {
+        font-size: 28px;
+    }
+
+    #detailDialog {
+        border-radius: 0;
+        padding: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+    .subjects {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .subject {
+        padding: 10px;
+    }
+
+    .subject input[type="range"] {
+        margin-top: 9px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .brand small {
+        font-size: 11px;
+    }
+
+    .nav button {
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+    <div class="flex between">
+        <div class="brand">
+            <div class="logo">E</div>
+            <div>
+                <h1>EgeBot <span class="cyan">Studio</span></h1>
+                <small>Санкт-Петербург · Навигатор поступления</small>
+            </div>
+        </div>
+
+        <div class="flex">
+            <button id="refreshData" title="Обновить данные">↻</button>
+            <button id="importData">📂 CSV / JSON</button>
+            <button id="muteButton" title="Звук">🔊</button>
+        </div>
+    </div>
+
+    <input type="file" id="fileInput" accept=".csv,.json" hidden>
+
+    <div class="source-line muted" id="sourceInfo" role="status"></div>
+</header>
+
+<section class="panel control-bar">
+    <div class="flex between">
+        <div>
+            <small>ПУЛЬТ АБИТУРИЕНТА</small>
+            <div class="flex">
+                <div class="score" id="totalScore">0</div>
+                <span class="muted" id="scoreCaption">баллов ЕГЭ</span>
+            </div>
+        </div>
+
+        <div class="flex">
+            <label class="switch">
+                <input type="checkbox" id="noScores">
+                Без баллов
+            </label>
+
+            <button class="icon" id="collapseControls">Свернуть ↑</button>
+        </div>
+    </div>
+
+    <div id="controlBody">
+        <div class="subjects" id="subjects"></div>
+
+        <div class="flex between">
+            <button class="primary" id="addSubject">
+                ＋ Добавить предмет · Что если?
+            </button>
+            <span class="green" id="whatIfHint"></span>
+        </div>
+
+        <div class="filters">
+            <select id="formFilter" aria-label="Форма обучения">
+                <option value="любая">Любая форма</option>
+                <option value="очная">Очная</option>
+                <option value="заочная">Заочная</option>
+                <option value="очно-заочная">Очно-заочная</option>
+            </select>
+
+            <details class="university-picker">
+                <summary id="universitySummary">Все вузы</summary>
+                <div class="university-options" id="universityOptions"></div>
+            </details>
+
+            <input
+                id="search"
+                type="search"
+                placeholder="Направление, вуз или код ОКСО…"
+                aria-label="Поиск программ"
+            >
+        </div>
+
+        <div class="flex" style="margin-top:12px">
+            <label class="switch">
+                <input type="checkbox" id="hideReview">
+                Скрывать справочные ⚠️
+            </label>
+
+            <label class="switch">
+                <input type="checkbox" id="showMissing">
+                Показывать недостающие предметы
+            </label>
+
+            <button class="icon" id="resetFilters">Сбросить фильтры</button>
+        </div>
+    </div>
+</section>
+
+<nav class="nav" aria-label="Разделы приложения">
+    <button class="active" data-tab="radar">📊 Радар и каталог</button>
+    <button data-tab="galaxy">🌌 3D-галактика</button>
+    <button data-tab="simulator">
+        🎮 Симулятор <span id="portfolioCount">0/5</span>
+    </button>
+</nav>
+
+<main>
+<section id="tab-radar">
+    <div class="stats">
+        <div class="stat">
+            <b id="statAll">0</b>
+            <small>Программ в подборке</small>
+        </div>
+        <div class="stat">
+            <b class="green" id="statOk">0</b>
+            <small>Подходят</small>
+        </div>
+        <div class="stat">
+            <b class="blue" id="statNoScore">0</b>
+            <small>Балл не указан</small>
+        </div>
+        <div class="stat">
+            <b class="amber" id="statCheck">0</b>
+            <small>Требуют проверки</small>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="flex between">
+            <h2>Радар возможностей</h2>
+            <span class="badge cyan" id="radarScore"></span>
+        </div>
+
+        <p class="muted" style="margin-top:6px">
+            Нажмите на точку, чтобы открыть программу.
+        </p>
+
+        <div class="chart-container">
+            <canvas id="radarCanvas"></canvas>
+        </div>
+
+        <div class="legend">
+            <span><i class="dot" style="background:#42e6aa"></i>Подходит</span>
+            <span><i class="dot" style="background:#ffbd62"></i>До 15 баллов</span>
+            <span><i class="dot" style="background:#79869f"></i>Проверить</span>
+            <span><i class="dot" style="background:#45d9ff"></i>Ваша сумма</span>
+        </div>
+
+        <small id="radarNote"></small>
+    </div>
+
+    <div class="flex between">
+        <h2>Каталог программ</h2>
+        <select id="sort" aria-label="Сортировка">
+            <option value="match">По соответствию</option>
+            <option value="asc">По возрастанию балла</option>
+            <option value="desc">По убыванию балла</option>
+            <option value="university">По вузу</option>
+        </select>
+    </div>
+
+    <div id="catalog"></div>
+</section>
+
+<section id="tab-galaxy" hidden>
+    <div class="panel">
+        <div class="flex between">
+            <h2>Галактика вузов</h2>
+            <div class="flex">
+                <label class="switch">
+                    <input type="checkbox" id="hideGray">
+                    Скрыть серые
+                </label>
+                <button id="resetCamera">⌖ К центру</button>
+            </div>
+        </div>
+
+        <div class="legend">
+            <span><i class="dot" style="background:#42e6aa"></i>Подходит</span>
+            <span><i class="dot" style="background:#649aff"></i>Без балла</span>
+            <span><i class="dot" style="background:#ffbd62"></i>Недобор 1–15</span>
+            <span><i class="dot" style="background:#647089"></i>Остальные</span>
+        </div>
+
+        <div id="galaxyScene">
+            <div class="galaxy-caption" id="galaxyCaption">
+                Вращайте сцену · Масштабируйте · Выбирайте планеты
+            </div>
+        </div>
+
+        <div id="galaxyInfo" class="source-line muted"></div>
+    </div>
+</section>
+
+<section id="tab-simulator" hidden>
+    <div class="panel">
+        <div class="flex between">
+            <h2>Портфель приоритетов</h2>
+            <span class="badge" id="simCount">0 / 5</span>
+        </div>
+
+        <div class="notice">
+            Учебная модель, а не прогноз зачисления. Конкуренция и движение
+            проходного балла моделируются случайно вокруг значения min_score.
+            Программы без подтверждённого порога или с нестандартными
+            испытаниями не участвуют в автоматическом зачислении.
+        </div>
+
+        <p class="muted" style="margin-bottom:15px">
+            Перетаскивайте программы или используйте стрелки для смены
+            приоритетов.
+        </p>
+
+        <div id="portfolio"></div>
+
+        <div class="flex" style="margin-top:18px">
+            <button class="primary" id="startSimulation">
+                ▶ Запустить кампанию · 20 июня — 3 августа
+            </button>
+            <button id="stopSimulation" disabled>Остановить</button>
+            <button id="clearPortfolio">Очистить</button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="flex between">
+            <h2 id="simDate">20 июня</h2>
+            <span class="badge" id="simStatus">Ожидание запуска</span>
+        </div>
+
+        <progress id="simProgress" max="45" value="0"></progress>
+
+        <div id="simResult" aria-live="polite"></div>
+
+        <h3 style="margin:20px 0 8px">Журнал событий</h3>
+        <div id="simLog" class="muted">
+            Добавьте программы из каталога и запустите симуляцию.
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    EgeBot Studio · Данные о поступлении необходимо сверять с официальными
+    правилами приёма университетов.
+</footer>
+</div>
+
+<dialog id="whatIfDialog">
+    <div class="flex between">
+        <h2>Что, если сдать ещё один ЕГЭ?</h2>
+        <button class="icon" id="closeWhatIf">✕</button>
+    </div>
+
+    <p class="muted" style="margin-top:12px">
+        Расчёт учитывает выбранные фильтры, альтернативы предметов и уже
+        закрытые программы.
+    </p>
+
+    <div id="whatIfScoreBlock" style="margin-top:18px">
+        <div class="flex between">
+            <span>Предполагаемый балл</span>
+            <strong class="cyan" id="whatIfScoreValue">80</strong>
+        </div>
+        <input id="whatIfScore" type="range" min="0" max="100" value="80">
+    </div>
+
+    <div id="whatIfList"></div>
+</dialog>
+
+<dialog id="detailDialog">
+    <div class="flex between">
+        <span class="badge">Карточка программы</span>
+        <button class="icon" id="closeDetail">✕</button>
+    </div>
+
+    <div id="detailContent"></div>
+</dialog>
+
+<div id="tooltip" hidden></div>
+<div id="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+
+/*
+ * Укажите экспортную ссылку на опубликованную Google-таблицу:
+ * https://docs.google.com/spreadsheets/d/ID/export?format=csv&gid=0
+ */
+const DEFAULT_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1YLTYR4OslKZpGJAbXGjiHvefZsgXNzVk-KlnV9cwFu4/export?format=csv&gid=0";
+
+const COLUMNS = [
+    "university",
+    "program",
+    "subjects",
+    "min_score",
+    "description",
+    "form",
+    "last_updated",
+    "source_url",
+    "notes",
+    "needs_review",
+    "okso",
+    "subjects_source",
+    "description_source"
+];
+
+const SUBJECT_NAMES = {
+    rus: "Русский язык",
+    math: "Математика (профиль)",
+    inf: "Информатика",
+    phys: "Физика",
+    chem: "Химия",
+    bio: "Биология",
+    social: "Обществознание",
+    history: "История",
+    geo: "География",
+    lit: "Литература",
+    eng: "Английский язык",
+    ger: "Немецкий язык",
+    fra: "Французский язык",
+    spa: "Испанский язык",
+    chinese: "Китайский язык",
+    foreign: "Иностранный язык"
+};
+
+const LANGUAGES = new Set([
+    "eng", "ger", "fra", "spa", "chinese", "foreign"
+]);
+
+const ALIASES = {
+    "русский язык": "rus",
+    "русский": "rus",
+    "рус": "rus",
+    "математика": "math",
+    "математика профиль": "math",
+    "математика профильная": "math",
+    "профильная математика": "math",
+    "математика профильный уровень": "math",
+    "математика проф": "math",
+    "информатика": "inf",
+    "информатика и икт": "inf",
+    "икт": "inf",
+    "физика": "phys",
+    "химия": "chem",
+    "биология": "bio",
+    "обществознание": "social",
+    "общество": "social",
+    "история": "history",
+    "география": "geo",
+    "литература": "lit",
+    "английский": "eng",
+    "английский язык": "eng",
+    "немецкий": "ger",
+    "немецкий язык": "ger",
+    "французский": "fra",
+    "французский язык": "fra",
+    "испанский": "spa",
+    "испанский язык": "spa",
+    "китайский": "chinese",
+    "китайский язык": "chinese",
+    "иностранный": "foreign",
+    "иностранный язык": "foreign",
+    "ин яз": "foreign"
+};
+
+const COLORS = {
+    ok: "#42e6aa",
+    noscore: "#649aff",
+    near: "#ffbd62",
+    other: "#647089",
+    cyan: "#45d9ff"
+};
+
+const STATUS = {
+    ok: "✅ Подходят",
+    noscore: "⚠️ Балл не указан",
+    check: "🔎 Требует проверки / добор"
+};
+
+const $ = id => document.getElementById(id);
+
+const safeStorage = {
+    get(key) {
+        try {
+            return localStorage.getItem(key);
+        } catch {
+            return null;
+        }
+    },
+    set(key, value) {
+        try {
+            localStorage.setItem(key, value);
+        } catch {}
+    }
+};
+
+const state = {
+    rows: [],
+    subjects: new Map(),
+    noScores: false,
+    form: "любая",
+    universities: new Set(),
+    query: "",
+    hideReview: false,
+    showMissing: false,
+    hideGray: false,
+    sort: "match",
+    tab: "radar",
+    portfolio: [],
+    selectedId: null,
+    results: [],
+    analysis: new Map(),
+    source: "",
+    sheetURL: "",
+    demo: false,
+    muted: safeStorage.get("ege-muted") === "1",
+    simulation: {
+        running: false,
+        day: -1,
+        timer: null,
+        thresholds: new Map(),
+        shifts: new Map(),
+        applications: new Map(),
+        admitted: null,
+        lost: null,
+        finished: false
+    }
+};
+
+let toastTimer;
+let audioContext;
+let loadVersion = 0;
+let activeFetch = null;
+let lastSoundTime = 0;
+
+function el(tag, className = "", text = null) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== null) node.textContent = String(text);
+    return node;
+}
+
+function button(text, action, className = "") {
+    const node = el("button", className, text);
+    node.type = "button";
+    node.addEventListener("click", action);
+    return node;
+}
+
+function toast(message) {
+    $("toast").textContent = message;
+    $("toast").hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        $("toast").hidden = true;
+    }, 3600);
+}
+
+function normalize(value) {
+    return String(value ?? "")
+        .toLowerCase()
+        .replace(/ё/g, "е")
+        .replace(/[()[\].]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function subjectKey(value) {
+    const name = normalize(value);
+    return ALIASES[name] || "custom:" + name;
+}
+
+function subjectName(key) {
+    return SUBJECT_NAMES[key] || key.replace(/^custom:/, "");
+}
+
+function normalizeForm(value) {
+    const form = normalize(value)
+        .replace(/[–—]/g, "-")
+        .replace(/\s*-\s*/g, "-")
+        .replace(/\s+форма обучения$/, "");
+
+    if (form === "очно заочная") return "очно-заочная";
+    if (form === "дневная") return "очная";
+    return form;
+}
+
+function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+}
+
+function truthy(value) {
+    return ["1", "true", "да", "yes", "y", "истина", "⚠️"]
+        .includes(normalize(value));
+}
+
+function validURL(value) {
+    try {
+        const url = new URL(String(value));
+        if (url.protocol !== "https:" && url.protocol !== "http:") {
+            return null;
+        }
+        if (url.username || url.password) return null;
+        return url.href;
+    } catch {
+        return null;
+    }
+}
+
+function getTotal() {
+    return Array.from(state.subjects.values())
+        .reduce((sum, score) => sum + score, 0);
+}
+
+function getRow(id) {
+    return state.rows.find(row => row.id === id);
+}
+
+function rowColor(result) {
+    if (result.status === "ok") return COLORS.ok;
+    if (result.status === "noscore") return COLORS.noscore;
+    if (
+        result.standard &&
+        result.full &&
+        result.delta !== null &&
+        result.delta >= -15 &&
+        result.delta < 0
+    ) return COLORS.near;
+    return COLORS.other;
+}
+
+function tone(frequency = 540, duration = .12, type = "sine", volume = .04) {
+    if (state.muted) return;
+
+    try {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) return;
+
+        if (!audioContext) audioContext = new Audio();
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume().catch(() => {});
+        }
+
+        const now = audioContext.currentTime;
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = type;
+        oscillator.frequency.setValueAtTime(frequency, now);
+        oscillator.frequency.exponentialRampToValueAtTime(
+            frequency * 1.14, now + duration
+        );
+
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + .012);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+
+        oscillator.connect(gain).connect(audioContext.destination);
+        oscillator.start(now);
+        oscillator.stop(now + duration + .02);
+    } catch {}
+}
+
+function gentleTone() {
+    const now = performance.now();
+    if (now - lastSoundTime > 140) {
+        tone(690, .13);
+        lastSoundTime = now;
+    }
+}
+
+/* ------------------------------------------------------------
+   ПАРАМЕТРЫ VK-БОТА
+------------------------------------------------------------ */
+
+function readURLParameters() {
+    const params = new URLSearchParams(location.search);
+
+    let hash = location.hash.replace(/^#/, "");
+
+    if (hash.includes("?")) {
+        hash = hash.slice(hash.indexOf("?") + 1);
+    }
+
+    const hashParams = new URLSearchParams(hash);
+
+    for (const [key, value] of hashParams) {
+        if (!params.has(key)) params.set(key, value);
+    }
+
+    const rawSubjects = params.get("subjects");
+
+    if (rawSubjects !== null) {
+        const items = rawSubjects.split(/[,;]/)
+            .map(item => item.trim())
+            .filter(Boolean);
+
+        let suppliedScores = 0;
+        let missingScores = 0;
+
+        for (const item of items) {
+            const match = item.match(/^(.*?):\s*(\d{1,3})\s*$/);
+            const name = match ? match[1] : item.replace(/:.*$/, "");
+            const key = subjectKey(name);
+
+            if (!normalize(name)) continue;
+
+            if (match && Number(match[2]) <= 100) {
+                state.subjects.set(key, Number(match[2]));
+                suppliedScores++;
+            } else {
+                state.subjects.set(key, 0);
+                missingScores++;
+            }
+        }
+
+        state.noScores = suppliedScores === 0 || missingScores > 0;
+    } else {
+        state.subjects.set("rus", 85);
+        state.subjects.set("math", 78);
+        state.subjects.set("inf", 88);
+    }
+
+    const form = normalizeForm(params.get("form") || "любая");
+
+    state.form = [
+        "очная", "заочная", "очно-заочная", "любая"
+    ].includes(form) ? form : "любая";
+
+    state.query = params.get("q") || params.get("interests") || "";
+
+    state.sheetURL = params.get("sheet_url") || DEFAULT_SHEET_CSV_URL;
+
+    $("formFilter").value = state.form;
+    $("search").value = state.query;
+    $("noScores").checked = state.noScores;
+}
+
+/* ------------------------------------------------------------
+   CSV / JSON И ДЕМО-ДАННЫЕ
+------------------------------------------------------------ */
+
+function detectDelimiter(text) {
+    const counts = {",": 0, ";": 0, "\t": 0};
+    let quoted = false;
+
+    for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+
+        if (c === '"') {
+            if (quoted && text[i + 1] === '"') {
+                i++;
+            } else {
+                quoted = !quoted;
+            }
+        } else if (!quoted && (c === "\n" || c === "\r")) {
+            break;
+        } else if (!quoted && Object.hasOwn(counts, c)) {
+            counts[c]++;
+        }
+    }
+
+    return Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+}
+
+function parseCSV(text) {
+    text = text.replace(/^\uFEFF/, "");
+
+    const delimiter = detectDelimiter(text);
+    const matrix = [];
+    let row = [];
+    let field = "";
+    let quoted = false;
+
+    for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+
+        if (quoted) {
+            if (c === '"') {
+                if (text[i + 1] === '"') {
+                    field += '"';
+                    i++;
+                } else {
+                    quoted = false;
+                }
+            } else {
+                field += c;
+            }
+        } else if (c === '"' && field === "") {
+            quoted = true;
+        } else if (c === delimiter) {
+            row.push(field);
+            field = "";
+        } else if (c === "\n" || c === "\r") {
+            row.push(field);
+            matrix.push(row);
+            row = [];
+            field = "";
+
+            if (c === "\r" && text[i + 1] === "\n") i++;
+        } else {
+            field += c;
+        }
+    }
+
+    if (quoted) throw new Error("Незакрытая кавычка в CSV.");
+
+    if (row.length || field !== "") {
+        row.push(field);
+        matrix.push(row);
+    }
+
+    while (matrix.length && matrix[0].every(cell => !cell.trim())) {
+        matrix.shift();
+    }
+
+    if (!matrix.length) throw new Error("CSV-файл пуст.");
+
+    const headers = matrix.shift().map(value => value.trim());
+
+    if (new Set(headers).size !== headers.length) {
+        throw new Error("В CSV есть повторяющиеся названия колонок.");
+    }
+
+    const missing = COLUMNS.filter(name => !headers.includes(name));
+
+    if (missing.length) {
+        throw new Error("Отсутствуют колонки: " + missing.join(", "));
+    }
+
+    return matrix
+        .filter(row => row.some(cell => cell.trim()))
+        .map((row, index) => {
+            if (row.length !== headers.length) {
+                throw new Error(
+                    `Строка данных ${index + 2}: ожидалось ` +
+                    `${headers.length} колонок, получено ${row.length}.`
+                );
+            }
+
+            const object = Object.create(null);
+
+            headers.forEach((name, i) => {
+                object[name] = row[i];
+            });
+
+            return object;
+        });
+}
+
+function parseJSON(text) {
+    const value = JSON.parse(text.replace(/^\uFEFF/, ""));
+
+    if (Array.isArray(value)) return value;
+    if (Array.isArray(value?.rows)) return value.rows;
+    if (Array.isArray(value?.data)) return value.data;
+
+    throw new Error("JSON должен содержать массив программ.");
+}
+
+function prepareRows(rawRows) {
+    if (!Array.isArray(rawRows) || !rawRows.length) {
+        throw new Error("В источнике нет программ.");
+    }
+
+    const occurrences = new Map();
+
+    return rawRows.map((raw, index) => {
+        if (!raw || typeof raw !== "object") {
+            throw new Error(`Некорректная запись №${index + 1}.`);
+        }
+
+        const missing = COLUMNS.filter(
+            key => !Object.prototype.hasOwnProperty.call(raw, key)
+        );
+
+        if (missing.length) {
+            throw new Error(
+                `Запись №${index + 1}: нет колонок ${missing.join(", ")}.`
+            );
+        }
+
+        const row = {};
+
+        for (const key of COLUMNS) {
+            row[key] = String(raw[key] ?? "").trim();
+        }
+
+        if (!row.university || !row.program) {
+            throw new Error(`Запись №${index + 1}: отсутствует вуз или программа.`);
+        }
+
+        row.threshold = row.min_score === ""
+            ? null
+            : Number(row.min_score.replace(",", "."));
+
+        row.invalidThreshold = row.min_score !== "" && (
+            !Number.isFinite(row.threshold) ||
+            row.threshold < 0
+        );
+
+        if (row.invalidThreshold) row.threshold = null;
+
+        row.review = truthy(row.needs_review);
+        row.reference =
+            normalize(row.subjects_source) === "reference" ||
+            normalize(row.description_source) === "reference";
+
+        row.slots = row.subjects
+            ? row.subjects.split(",").map(slot => {
+                const alternatives = slot.split("/")
+                    .map(x => x.trim())
+                    .filter(Boolean);
+
+                return {
+                    raw: slot.trim(),
+                    options: alternatives.map(subjectKey)
+                };
+            })
+            : [];
+
+        const signature = JSON.stringify([
+            row.university,
+            row.program,
+            row.okso,
+            row.form,
+            row.subjects
+        ]);
+
+        const count = occurrences.get(signature) || 0;
+        occurrences.set(signature, count + 1);
+
+        row.id = signature + "#" + count;
+
+        row.searchIndex = normalize([
+            row.university,
+            row.program,
+            row.okso,
+            row.description
+        ].join(" "));
+
+        return row;
+    });
+}
+
+/*
+ * Явно синтетический набор для автономной демонстрации интерфейса.
+ * Ни один балл здесь не является заявлением о реальном проходном балле.
+ */
+function demoRows() {
+    const IT = "Математика, Информатика / Физика, Русский язык";
+    const ENG = "Математика, Физика / Информатика, Русский язык";
+    const ECON = "Математика, Обществознание / Иностранный язык, Русский язык";
+    const HUMAN = "История, Обществознание / Иностранный язык, Русский язык";
+
+    const records = [
+        ["СПбГУ", "Прикладная математика и информатика", "01.03.02", IT, 278,
+         "Математическое моделирование • Алгоритмы и структуры данных • Разработка программных решений"],
+        ["СПбГУ", "Программная инженерия", "09.03.04", IT, 285,
+         "Проектирование программных систем • Тестирование • Командная разработка"],
+        ["СПбГУ", "Экономика", "38.03.01", ECON, 265,
+         "Экономическая теория • Анализ данных • Финансовое моделирование"],
+
+        ["ИТМО", "Информатика и вычислительная техника", "09.03.01", IT, "",
+         "Архитектура компьютеров • Программирование • Вычислительные системы"],
+        ["ИТМО", "Программная инженерия", "09.03.04", IT, "",
+         "Разработка приложений • Базы данных • Архитектура программного обеспечения"],
+        ["ИТМО", "Прикладная информатика", "09.03.03", IT, "",
+         "Информационные системы • Аналитика • Автоматизация процессов"],
+
+        ["Политех", "Информатика и вычислительная техника", "09.03.01", IT, 247,
+         "Программирование • Компьютерные сети • Системная инженерия"],
+        ["Политех", "Информационные системы и технологии", "09.03.02", IT, 254,
+         "Моделирование систем • Базы данных • Прикладная разработка"],
+        ["Политех", "Электроэнергетика и электротехника", "13.03.02", ENG, 224,
+         "Электротехника • Энергетические установки • Автоматизация"],
+
+        ["ВШЭ (СПб)", "Прикладная математика и информатика", "01.03.02", IT, 291,
+         "Математический анализ • Алгоритмы • Машинное обучение"],
+        ["ВШЭ (СПб)", "Экономика", "38.03.01", ECON, 273,
+         "Эконометрика • Статистика • Анализ рынков"],
+        ["ВШЭ (СПб)", "Социология", "39.03.01",
+         "Обществознание, Математика / История, Русский язык", 258,
+         "Методы исследований • Обработка данных • Изучение социальных процессов"],
+
+        ["ГУАП", "Программная инженерия", "09.03.04", IT, 238,
+         "Алгоритмы • Проектирование программ • Разработка приложений"],
+        ["ГУАП", "Приборостроение", "12.03.01", ENG, 207,
+         "Измерительные системы • Электроника • Конструирование приборов"],
+        ["ГУАП", "Прикладная информатика", "09.03.03", IT, 219,
+         "Информационные технологии • Проектирование систем • Бизнес-аналитика", "заочная"],
+
+        ["ЛЭТИ", "Информатика и вычислительная техника", "09.03.01", IT, 250,
+         "Системное программирование • Микропроцессоры • Сети"],
+        ["ЛЭТИ", "Радиотехника", "11.03.01", ENG, 231,
+         "Радиосистемы • Обработка сигналов • Электроника"],
+        ["ЛЭТИ", "Информационная безопасность", "10.03.01", IT, 262,
+         "Основы защиты информации • Безопасная разработка • Управление рисками"],
+
+        ["РГПУ им. Герцена", "Педагогическое образование", "44.03.01",
+         "Математика, Информатика / Обществознание, Русский язык", "",
+         "Педагогика • Методика преподавания • Образовательные технологии",
+         "очно-заочная"],
+
+        ["РГПУ им. Герцена", "История", "46.03.01", HUMAN, "",
+         "Источниковедение • Исторические исследования • Работа с архивами"]
+    ];
+
+    return records.map((record, index) => ({
+        university: record[0],
+        program: record[1],
+        okso: record[2],
+        subjects: record[3],
+        min_score: record[4],
+        description: record[5],
+        form: record[6] || "очная",
+        last_updated: "",
+        source_url: "",
+        notes: "Учебная демонстрационная запись. Условия поступления условны.",
+        needs_review: index % 5 === 0 ? "true" : "false",
+        subjects_source: "demo",
+        description_source: "demo"
+    }));
+}
+
+function installData(rows, source, demo = false) {
+    const prepared = prepareRows(rows);
+
+    resetSimulation();
+
+    state.rows = prepared;
+    state.demo = demo;
+    state.source = source;
+    state.universities.clear();
+
+    if ($("detailDialog").open) $("detailDialog").close();
+
+    const validIds = new Set(state.rows.map(row => row.id));
+
+    try {
+        const saved = JSON.parse(
+            safeStorage.get("ege-portfolio-v1") || "[]"
+        );
+
+        state.portfolio = Array.isArray(saved)
+            ? [...new Set(saved)].filter(id => validIds.has(id)).slice(0, 5)
+            : [];
+    } catch {
+        state.portfolio = [];
+    }
+
+    $("sourceInfo").className = demo
+        ? "source-line amber"
+        : "source-line green";
+
+    $("sourceInfo").textContent = demo
+        ? `⚠ ДЕМО · ${prepared.length} условных записей. ` +
+          `Не являются реальными условиями поступления. ${source}`
+        : `✓ ${source} · Загружено программ: ${prepared.length}`;
+
+    renderUniversities();
+    recompute(false);
+    renderSimulation();
+}
+
+function normalizeSheetURL(raw) {
+    const valid = validURL(raw);
+
+    if (!valid) throw new Error("Некорректная ссылка на CSV.");
+
+    const url = new URL(valid);
+
+    if (url.protocol !== "https:") {
+        throw new Error("Для сетевой загрузки требуется HTTPS.");
+    }
+
+    if (url.hostname === "docs.google.com") {
+        const match = url.pathname.match(
+            /^\/spreadsheets\/d\/([a-zA-Z0-9_-]+)\/edit/
+        );
+
+        if (match) {
+            const hash = new URLSearchParams(url.hash.slice(1));
+            const gid = url.searchParams.get("gid") || hash.get("gid") || "0";
+
+            return `https://docs.google.com/spreadsheets/d/${match[1]}` +
+                `/export?format=csv&gid=${encodeURIComponent(gid)}`;
+        }
+    }
+
+    return url.href;
+}
+
+async function loadRemote() {
+    const version = ++loadVersion;
+
+    activeFetch?.abort();
+
+    if (!state.sheetURL) {
+        installData(
+            demoRows(),
+            "Подключите Google Sheets или загрузите CSV / JSON.",
+            true
+        );
+        return;
+    }
+
+    $("sourceInfo").textContent = "⟳ Загрузка таблицы…";
+    $("sourceInfo").className = "source-line muted";
+
+    const controller = new AbortController();
+    activeFetch = controller;
+
+    const timeout = setTimeout(() => controller.abort(), 15000);
+
+    try {
+        const url = normalizeSheetURL(state.sheetURL);
+
+        const response = await fetch(url, {
+            signal: controller.signal,
+            credentials: "omit",
+            cache: "no-store",
+            referrerPolicy: "no-referrer"
+        });
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const text = await response.text();
+
+        if (version !== loadVersion) return;
+
+        if (/^\s*<(?:!doctype|html)/i.test(text)) {
+            throw new Error("Вместо CSV получена HTML-страница.");
+        }
+
+        const rows = parseCSV(text);
+
+        installData(rows, "Сетевая таблица · CSV");
+    } catch (error) {
+        if (version !== loadVersion) return;
+
+        const message = error.name === "AbortError"
+            ? "Превышено время ожидания."
+            : error.message;
+
+        if (!state.rows.length) {
+            installData(demoRows(), "Источник недоступен: " + message, true);
+        } else {
+            $("sourceInfo").className = "source-line amber";
+            $("sourceInfo").textContent =
+                "⚠ Обновление не выполнено: " + message +
+                " Сохранён предыдущий набор: " + state.source;
+        }
+    } finally {
+        clearTimeout(timeout);
+    }
+}
+
+async function loadLocal(file) {
+    if (!file) return;
+
+    ++loadVersion;
+    activeFetch?.abort();
+
+    try {
+        if (file.size > 30 * 1024 * 1024) {
+            throw new Error("Файл превышает 30 МБ.");
+        }
+
+        let text = await file.text();
+
+        if (text.includes("\uFFFD") && /\.csv$/i.test(file.name)) {
+            const buffer = await file.arrayBuffer();
+            text = new TextDecoder("windows-1251").decode(buffer);
+        }
+
+        const rows = /\.json$/i.test(file.name)
+            ? parseJSON(text)
+            : parseCSV(text);
+
+        installData(rows, "Локальный файл: " + file.name);
+        toast("Данные загружены.");
+        tone(720);
+    } catch (error) {
+        toast("Ошибка загрузки: " + error.message);
+
+        if (!state.rows.length) {
+            installData(demoRows(), "Ошибка локального файла.", true);
+        }
+    } finally {
+        $("fileInput").value = "";
+    }
+}
+
+/* ------------------------------------------------------------
+   ТОЧНОЕ МАКСИМАЛЬНОЕ ПАРОСОЧЕТАНИЕ
+------------------------------------------------------------ */
+
+function accepts(options, key) {
+    if (!SUBJECT_NAMES[key]) return false;
+
+    return options.includes(key) ||
+        (options.includes("foreign") && LANGUAGES.has(key));
+}
+
+/*
+ * Динамическое программирование по множеству уже использованных ЕГЭ.
+ * Приоритет:
+ * 1. Максимальное число закрытых слотов.
+ * 2. Максимальная сумма баллов среди таких паросочетаний.
+ *
+ * Предмет не может использоваться дважды.
+ */
+function matchSlots(slots, subjects) {
+    const entries = [...subjects.entries()]
+        .filter(([key]) => SUBJECT_NAMES[key]);
+
+    let variants = new Map();
+
+    variants.set(0, {
+        count: 0,
+        sum: 0,
+        matches: []
+    });
+
+    for (const slot of slots) {
+        const next = new Map();
+
+        function offer(mask, candidate) {
+            const old = next.get(mask);
+
+            if (
+                !old ||
+                candidate.count > old.count ||
+                (
+                    candidate.count === old.count &&
+                    candidate.sum > old.sum
+                )
+            ) {
+                next.set(mask, candidate);
+            }
+        }
+
+        for (const [mask, variant] of variants) {
+            offer(mask, {
+                count: variant.count,
+                sum: variant.sum,
+                matches: [...variant.matches, null]
+            });
+
+            for (let i = 0; i < entries.length; i++) {
+                const bit = 1 << i;
+                if (mask & bit) continue;
+
+                const [key, score] = entries[i];
+
+                if (!accepts(slot.options, key)) continue;
+
+                offer(mask | bit, {
+                    count: variant.count + 1,
+                    sum: variant.sum + score,
+                    matches: [
+                        ...variant.matches,
+                        {key, score}
+                    ]
+                });
+            }
+        }
+
+        variants = next;
+    }
+
+    let best = {count: 0, sum: 0, matches: slots.map(() => null)};
+
+    for (const variant of variants.values()) {
+        if (
+            variant.count > best.count ||
+            (
+                variant.count === best.count &&
+                variant.sum > best.sum
+            )
+        ) {
+            best = variant;
+        }
+    }
+
+    return best;
+}
+
+function analyze(row, subjects = state.subjects) {
+    const match = matchSlots(row.slots, subjects);
+
+    const standard = row.slots.length === 3 &&
+        row.slots.every(slot =>
+            slot.options.length > 0 &&
+            slot.options.every(key => Boolean(SUBJECT_NAMES[key]))
+        );
+
+    const full = row.slots.length > 0 &&
+        match.count === row.slots.length;
+
+    const delta =
+        full &&
+        standard &&
+        !state.noScores &&
+        row.threshold !== null
+            ? match.sum - row.threshold
+            : null;
+
+    let status = "check";
+    let reason = "";
+
+    if (!standard) {
+        reason = "Нестандартный набор испытаний или ДВИ";
+    } else if (!full) {
+        reason = "Не хватает обязательных предметов";
+    } else if (row.invalidThreshold) {
+        reason = "Некорректное значение min_score";
+    } else if (row.threshold === null) {
+        status = "noscore";
+        reason = "Проходной балл не указан в таблице";
+    } else if (state.noScores || delta >= 0) {
+        status = "ok";
+        reason = state.noScores
+            ? "Подходит по предметам"
+            : "Сумма не ниже указанного порога";
+    } else {
+        reason = `Не хватает ${Math.abs(delta)} балл.`;
+    }
+
+    return {
+        row,
+        ...match,
+        standard,
+        full,
+        status,
+        delta,
+        reason
+    };
+}
+
+function passesFilters(row) {
+    if (state.hideReview && row.review) return false;
+
+    if (
+        state.universities.size &&
+        !state.universities.has(row.university)
+    ) return false;
+
+    if (state.form !== "любая") {
+        const forms = row.form.split(/[,;/]/).map(normalizeForm);
+
+        if (!forms.includes(state.form)) return false;
+    }
+
+    const words = normalize(state.query).split(/\s+/).filter(Boolean);
+
+    return words.every(word => row.searchIndex.includes(word));
+}
+
+function recompute(withSound = true) {
+    const previous = new Set(
+        state.results.filter(r => r.status === "ok").map(r => r.row.id)
+    );
+
+    state.analysis = new Map();
+
+    for (const row of state.rows) {
+        state.analysis.set(row.id, analyze(row));
+    }
+
+    state.results = [...state.analysis.values()].filter(result =>
+        passesFilters(result.row) &&
+        (
+            result.full ||
+            !result.standard ||
+            state.showMissing ||
+            state.subjects.size === 0
+        )
+    );
+
+    const newlyAvailable = state.results.filter(result =>
+        result.status === "ok" && !previous.has(result.row.id)
+    );
+
+    if (withSound && newlyAvailable.length) {
+        gentleTone();
+        radar.flashIds = new Set(newlyAvailable.map(r => r.row.id));
+        radar.flashUntil = performance.now() + 850;
+    }
+
+    renderScore();
+    renderStats();
+    renderCatalog();
+    updatePortfolioCount();
+
+    radar.target = getTotal();
+    requestRadar();
+
+    if (state.tab === "galaxy") updateGalaxy();
+
+    if (!state.simulation.running) renderSimulation();
+
+    if ($("detailDialog").open && state.selectedId) {
+        renderDetails(state.selectedId);
+    }
+}
+
+/* ------------------------------------------------------------
+   ПУЛЬТ АБИТУРИЕНТА
+------------------------------------------------------------ */
+
+function renderScore() {
+    $("totalScore").textContent = state.noScores ? "—" : getTotal();
+
+    $("scoreCaption").textContent = state.noScores
+        ? `только предметы · ${state.subjects.size}`
+        : `баллов · предметов: ${state.subjects.size}`;
+
+    $("radarScore").textContent = state.noScores
+        ? "Без баллов"
+        : "Σ " + getTotal();
+}
+
+function invalidateSimulation() {
+    if (state.simulation.running || state.simulation.day >= 0) {
+        resetSimulation();
+        toast("Профиль изменён — симуляция сброшена.");
+    }
+}
+
+function renderSubjects() {
+    const container = $("subjects");
+    container.replaceChildren();
+
+    for (const [key, score] of state.subjects) {
+        const card = el("div", "subject");
+        const top = el("div", "flex between");
+
+        const name = el("strong", "grow", subjectName(key));
+
+        const value = el("input", "subject-value");
+        value.type = "number";
+        value.min = "0";
+        value.max = "100";
+        value.value = score;
+        value.disabled = state.noScores;
+        value.setAttribute("aria-label", subjectName(key) + ": баллы");
+
+        const range = el("input");
+        range.type = "range";
+        range.min = "0";
+        range.max = "100";
+        range.value = score;
+        range.disabled = state.noScores;
+        range.setAttribute("aria-label", subjectName(key));
+
+        function setScore(raw) {
+            const score = clamp(Math.round(Number(raw) || 0), 0, 100);
+
+            invalidateSimulation();
+
+            state.subjects.set(key, score);
+
+            range.value = score;
+            value.value = score;
+
+            recompute();
+        }
+
+        range.addEventListener("input", () => setScore(range.value));
+
+        value.addEventListener("change", () => setScore(value.value));
+
+        const remove = button("✕", () => {
+            invalidateSimulation();
+            state.subjects.delete(key);
+            renderSubjects();
+            recompute(false);
+            tone(330);
+        }, "remove-subject");
+
+        remove.setAttribute("aria-label", "Удалить " + subjectName(key));
+
+        top.append(name, value, remove);
+        card.append(top, range);
+        container.append(card);
+    }
+
+    if (!state.subjects.size) {
+        container.append(el(
+            "div", "muted",
+            "Добавьте предметы ЕГЭ для персональной подборки."
+        ));
+    }
+
+    renderScore();
+}
+
+function renderUniversities() {
+    const container = $("universityOptions");
+    container.replaceChildren();
+
+    const universities = [...new Set(
+        state.rows.map(row => row.university)
+    )].sort((a, b) => a.localeCompare(b, "ru"));
+
+    container.append(button("Выбрать все вузы", () => {
+        state.universities.clear();
+        renderUniversities();
+        recompute(false);
+    }));
+
+    for (const university of universities) {
+        const label = el("label", "switch");
+        const checkbox = el("input");
+
+        checkbox.type = "checkbox";
+        checkbox.checked = state.universities.has(university);
+
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked) {
+                state.universities.add(university);
+            } else {
+                state.universities.delete(university);
+            }
+
+            updateUniversitySummary();
+            recompute(false);
+        });
+
+        label.append(checkbox, document.createTextNode(university));
+        container.append(label);
+    }
+
+    updateUniversitySummary();
+}
+
+function updateUniversitySummary() {
+    $("universitySummary").textContent = state.universities.size
+        ? `Вузов выбрано: ${state.universities.size}`
+        : "Все вузы";
+}
+
+function renderWhatIf() {
+    const container = $("whatIfList");
+    container.replaceChildren();
+
+    const assumedScore = Number($("whatIfScore").value);
+
+    $("whatIfScoreValue").textContent = assumedScore;
+    $("whatIfScoreBlock").hidden = state.noScores;
+
+    const available = Object.keys(SUBJECT_NAMES)
+        .filter(key => !state.subjects.has(key));
+
+    const pool = state.rows.filter(passesFilters);
+
+    const options = available.map(key => {
+        const subjects = new Map(state.subjects);
+        subjects.set(key, assumedScore);
+
+        let unlocked = 0;
+        let improved = 0;
+        let unknown = 0;
+
+        for (const row of pool) {
+            const before = state.analysis.get(row.id) || analyze(row);
+            const after = analyze(row, subjects);
+
+            if (!after.standard || !after.full) continue;
+
+            if (!before.full) unlocked++;
+
+            if (before.status !== "ok" && after.status === "ok") {
+                improved++;
+            }
+
+            if (before.status !== "noscore" && after.status === "noscore") {
+                unknown++;
+            }
+        }
+
+        return {key, unlocked, improved, unknown};
+    });
+
+    options.sort((a, b) =>
+        b.improved - a.improved ||
+        b.unlocked - a.unlocked ||
+        subjectName(a.key).localeCompare(subjectName(b.key), "ru")
+    );
+
+    for (const option of options) {
+        const node = button("", () => {
+            invalidateSimulation();
+
+            state.subjects.set(option.key, assumedScore);
+
+            $("whatIfDialog").close();
+
+            renderSubjects();
+            recompute();
+
+            $("whatIfHint").textContent =
+                `＋${option.unlocked} по предметам · ` +
+                `＋${option.improved} подходят`;
+
+            toast(
+                `${subjectName(option.key)}: ` +
+                `+${option.improved} подходящих программ`
+            );
+
+            tone(820);
+        }, "what-if");
+
+        const left = el("div");
+        left.append(
+            el("strong", "", subjectName(option.key)),
+            el("div", "muted",
+                `Новых сочетаний: ${option.unlocked} · ` +
+                `Без порога: ${option.unknown}`
+            )
+        );
+
+        const right = el("span", "badge green", `＋${option.improved}`);
+
+        node.append(left, right);
+        container.append(node);
+    }
+
+    if (!options.length) {
+        container.append(el("p", "muted", "Все доступные предметы добавлены."));
+    }
+}
+
+/* ------------------------------------------------------------
+   КАТАЛОГ
+------------------------------------------------------------ */
+
+function sourceBadge(row) {
+    if (state.demo) return el("span", "badge amber", "ДЕМО");
+
+    if (row.reference || row.review) {
+        return el("span", "badge amber",
+            row.reference ? "⚠ Справочник ОКСО" : "⚠ Нужна проверка"
+        );
+    }
+
+    if (normalize(row.subjects_source) === "site") {
+        return el("span", "badge green", "✓ Сайт вуза");
+    }
+
+    return el("span", "badge", "Источник не подтверждён");
+}
+
+function renderStats() {
+    $("statAll").textContent = state.results.length;
+
+    $("statOk").textContent =
+        state.results.filter(r => r.status === "ok").length;
+
+    $("statNoScore").textContent =
+        state.results.filter(r => r.status === "noscore").length;
+
+    $("statCheck").textContent =
+        state.results.filter(r => r.status === "check").length;
+}
+
+function compareResults(a, b) {
+    if (state.sort === "university") {
+        return a.row.university.localeCompare(b.row.university, "ru");
+    }
+
+    if (state.sort === "asc" || state.sort === "desc") {
+        if (a.row.threshold === null) return 1;
+        if (b.row.threshold === null) return -1;
+
+        return state.sort === "asc"
+            ? a.row.threshold - b.row.threshold
+            : b.row.threshold - a.row.threshold;
+    }
+
+    return (b.delta ?? -10000) - (a.delta ?? -10000) ||
+        a.row.program.localeCompare(b.row.program, "ru");
+}
+
+function formatDelta(delta) {
+    if (delta === null) return "—";
+    return delta >= 0 ? "+" + delta : String(delta);
+}
+
+function createPortfolioButton(id) {
+    const selected = state.portfolio.includes(id);
+
+    const node = button(
+        selected ? "✓ В портфеле" : "＋ В портфель",
+        event => {
+            event.stopPropagation();
+            togglePortfolio(id);
+        },
+        selected ? "success" : "primary"
+    );
+
+    node.disabled = state.simulation.running ||
+        (!selected && state.portfolio.length >= 5);
+
+    return node;
+}
+
+function programCard(result) {
+    const row = result.row;
+
+    const card = el("article", "program " + result.status);
+    card.tabIndex = 0;
+
+    card.addEventListener("click", () => openDetails(row.id));
+
+    card.addEventListener("keydown", event => {
+        if (event.target !== card) return;
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openDetails(row.id);
+        }
+    });
+
+    const info = el("div");
+
+    info.append(
+        el("div", "cyan", row.university),
+        el("h3", "", row.program),
+        el("div", "muted", row.subjects || "Предметы не указаны")
+    );
+
+    const meta = el("div", "flex program-meta");
+
+    if (row.okso) meta.append(el("span", "badge", row.okso));
+    if (row.form) meta.append(el("span", "badge", row.form));
+
+    meta.append(sourceBadge(row));
+
+    info.append(meta);
+
+    if (result.status === "check") {
+        info.append(el("small", "amber", result.reason));
+    }
+
+    const score = el("div", "program-score");
+
+    const scoreColor = result.status === "ok"
+        ? "green"
+        : result.status === "noscore" ? "blue" : "amber";
+
+    let mainScore = formatDelta(result.delta);
+
+    if (state.noScores && result.status === "ok") {
+        mainScore = "✓";
+    }
+
+    score.append(
+        el("strong", scoreColor, mainScore),
+        el("small", "", "Порог: " + (row.min_score || "—"))
+    );
+
+    if (!state.noScores && result.full) {
+        score.append(el("small", "", "Ваша сумма: " + result.sum));
+    }
+
+    card.append(info, score, createPortfolioButton(row.id));
+
+    return card;
+}
+
+function renderCatalog() {
+    const catalog = $("catalog");
+    catalog.replaceChildren();
+
+    if (!state.results.length) {
+        catalog.append(el(
+            "div", "panel empty",
+            "Программы не найдены. Измените фильтры или добавьте предмет ЕГЭ."
+        ));
+        return;
+    }
+
+    for (const status of ["ok", "noscore", "check"]) {
+        const results = state.results
+            .filter(result => result.status === status)
+            .sort(compareResults);
+
+        if (!results.length) continue;
+
+        const section = el("section", "group");
+        const title = el("div", "group-title");
+
+        title.append(
+            el("h2", "", STATUS[status]),
+            el("span", "badge", results.length)
+        );
+
+        section.append(title);
+
+        const fragment = document.createDocumentFragment();
+
+        for (const result of results) {
+            fragment.append(programCard(result));
+        }
+
+        section.append(fragment);
+        catalog.append(section);
+    }
+}
+
+/* ------------------------------------------------------------
+   CANVAS-РАДАР
+------------------------------------------------------------ */
+
+const radar = {
+    displayed: 0,
+    target: 0,
+    frame: 0,
+    points: [],
+    flashIds: new Set(),
+    flashUntil: 0
+};
+
+function requestRadar() {
+    if (state.tab !== "radar" || radar.frame) return;
+
+    radar.frame = requestAnimationFrame(drawRadar);
+}
+
+function drawRadar(now) {
+    radar.frame = 0;
+
+    if (state.tab !== "radar") return;
+
+    const canvas = $("radarCanvas");
+    const rect = canvas.getBoundingClientRect();
+    const width = Math.max(280, rect.width);
+
+    const results = state.results.filter(result =>
+        result.row.threshold !== null
+    );
+
+    const universities = [...new Set(
+        results.map(r => r.row.university)
+    )];
+
+    const height = Math.max(220, universities.length * 48 + 78);
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const pixelWidth = Math.round(width * dpr);
+    const pixelHeight = Math.round(height * dpr);
+
+    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+        canvas.width = pixelWidth;
+        canvas.height = pixelHeight;
+        canvas.style.height = height + "px";
+    }
+
+    const context = canvas.getContext("2d");
+
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    context.clearRect(0, 0, width, height);
+
+    const left = width < 520 ? 87 : 155;
+    const right = width - 20;
+    const top = 32;
+    const bottom = height - 34;
+
+    const x = value =>
+        left + (clamp(value, 150, 310) - 150) / 160 * (right - left);
+
+    const y = i => top + (i + .5) *
+        (bottom - top) / Math.max(1, universities.length);
+
+    radar.displayed += (radar.target - radar.displayed) * .17;
+
+    if (Math.abs(radar.target - radar.displayed) < .15) {
+        radar.displayed = radar.target;
+    }
+
+    context.font = "11px system-ui";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+
+    const step = width < 500 ? 40 : 20;
+
+    for (let tick = 150; tick <= 310; tick += step) {
+        const px = x(tick);
+
+        context.strokeStyle = "#9cb5e326";
+        context.lineWidth = 1;
+        context.beginPath();
+        context.moveTo(px, top);
+        context.lineTo(px, bottom);
+        context.stroke();
+
+        context.fillStyle = "#8ea5c9";
+        context.fillText(String(tick), px, bottom + 17);
+    }
+
+    universities.forEach((university, i) => {
+        const py = y(i);
+
+        context.strokeStyle = "#9cb5e31c";
+        context.beginPath();
+        context.moveTo(left, py);
+        context.lineTo(right, py);
+        context.stroke();
+
+        context.textAlign = "right";
+        context.fillStyle = "#c6d5ee";
+
+        let label = university;
+        while (label.length > 3 && context.measureText(label).width > left - 14) {
+            label = label.slice(0, -1);
+        }
+
+        if (label !== university) label = label.slice(0, -1) + "…";
+
+        context.fillText(label, left - 9, py);
+    });
+
+    if (!state.noScores) {
+        const lineX = x(radar.displayed);
+
+        const gradient = context.createLinearGradient(left, 0, lineX, 0);
+
+        gradient.addColorStop(0, "#42e6aa04");
+        gradient.addColorStop(1, "#42e6aa12");
+
+        context.fillStyle = gradient;
+        context.fillRect(left, top, Math.max(0, lineX - left), bottom - top);
+
+        context.save();
+        context.shadowColor = COLORS.cyan;
+        context.shadowBlur = 12;
+        context.strokeStyle = COLORS.cyan;
+        context.lineWidth = 2;
+        context.beginPath();
+        context.moveTo(lineX, top - 5);
+        context.lineTo(lineX, bottom);
+        context.stroke();
+        context.restore();
+
+        context.fillStyle = COLORS.cyan;
+        context.textAlign = "center";
+        context.font = "bold 12px system-ui";
+
+        const lineLabel = Math.round(radar.displayed);
+
+        context.fillText(
+            (lineLabel > 310 ? "→ " : lineLabel < 150 ? "← " : "") +
+                lineLabel,
+            clamp(lineX, left + 12, right - 12),
+            13
+        );
+    }
+
+    radar.points = [];
+
+    const usedPositions = new Map();
+    let outside = 0;
+
+    for (const result of results) {
+        const row = result.row;
+
+        const px = x(row.threshold);
+        const universityIndex = universities.indexOf(row.university);
+
+        const bucket = universityIndex + ":" + Math.round(px / 9);
+        const offset = usedPositions.get(bucket) || 0;
+
+        usedPositions.set(bucket, offset + 1);
+
+        const py = y(universityIndex) +
+            (offset === 0 ? 0 : (offset % 2 ? 1 : -1) *
+                Math.min(16, Math.ceil(offset / 2) * 9));
+
+        if (row.threshold < 150 || row.threshold > 310) outside++;
+
+        const flash = radar.flashIds.has(row.id) && now < radar.flashUntil;
+        const radius = flash
+            ? 6 + 3 * Math.sin((radar.flashUntil - now) / 70)
+            : 5.2;
+
+        context.save();
+
+        context.fillStyle = rowColor(result);
+        context.shadowColor = rowColor(result);
+        context.shadowBlur = flash ? 23 : 8;
+
+        context.beginPath();
+        context.arc(px, py, Math.max(4, radius), 0, Math.PI * 2);
+        context.fill();
+
+        context.strokeStyle = "#ffffff70";
+        context.lineWidth = 1;
+        context.stroke();
+
+        context.restore();
+
+        radar.points.push({x: px, y: py, result});
+    }
+
+    if (!results.length) {
+        context.font = "13px system-ui";
+        context.fillStyle = "#91a4c6";
+        context.textAlign = "center";
+        context.fillText(
+            "Нет программ с указанным порогом",
+            width / 2, height / 2
+        );
+    }
+
+    const unscored = state.results.length - results.length;
+
+    $("radarNote").textContent =
+        `Без числового порога: ${unscored}. ` +
+        (outside ? `За границами шкалы: ${outside}. ` : "") +
+        "Линия — сумма всех выбранных ЕГЭ. " +
+        "Цвет точки рассчитывается по зачтённым предметам программы.";
+
+    if (
+        radar.displayed !== radar.target ||
+        (radar.flashIds.size && now < radar.flashUntil)
+    ) {
+        requestRadar();
+    } else {
+        radar.flashIds.clear();
+    }
+}
+
+function findRadarPoint(event) {
+    const rect = $("radarCanvas").getBoundingClientRect();
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    let nearest = null;
+    let distance = 14;
+
+    for (const point of radar.points) {
+        const d = Math.hypot(point.x - x, point.y - y);
+        if (d < distance) {
+            distance = d;
+            nearest = point;
+        }
+    }
+
+    return nearest;
+}
+
+function showTooltip(event, result) {
+    const tooltip = $("tooltip");
+
+    tooltip.textContent =
+        result.row.university + "\n" +
+        result.row.program + "\n" +
+        "Порог: " + (result.row.min_score || "—") +
+        (result.delta !== null ? " · " + formatDelta(result.delta) : "");
+
+    tooltip.hidden = false;
+
+    const rect = tooltip.getBoundingClientRect();
+
+    tooltip.style.left = clamp(
+        event.clientX + 15, 8, innerWidth - rect.width - 8
+    ) + "px";
+
+    tooltip.style.top = clamp(
+        event.clientY + 15, 8, innerHeight - rect.height - 8
+    ) + "px";
+}
+
+$("radarCanvas").addEventListener("pointermove", event => {
+    const point = findRadarPoint(event);
+
+    $("radarCanvas").style.cursor = point ? "pointer" : "default";
+
+    if (point) showTooltip(event, point.result);
+    else $("tooltip").hidden = true;
+});
+
+$("radarCanvas").addEventListener("pointerleave", () => {
+    $("tooltip").hidden = true;
+});
+
+$("radarCanvas").addEventListener("click", event => {
+    const point = findRadarPoint(event);
+    if (point) openDetails(point.result.row.id);
+});
+
+/* ------------------------------------------------------------
+   ЕДИНАЯ КАРТОЧКА ПРОГРАММЫ
+------------------------------------------------------------ */
+
+function openDetails(id) {
+    if (!getRow(id)) return;
+
+    state.selectedId = id;
+    $("tooltip").hidden = true;
+
+    renderDetails(id);
+
+    if (!$("detailDialog").open) {
+        $("detailDialog").showModal();
+    }
+
+    $("detailDialog").scrollTop = 0;
+    tone(510, .09);
+}
+
+function renderDetails(id) {
+    const row = getRow(id);
+    if (!row) return;
+
+    const result = state.analysis.get(id) || analyze(row);
+    const container = $("detailContent");
+
+    container.replaceChildren();
+
+    const header = el("div");
+
+    header.append(
+        el("div", "cyan", row.university),
+        el("h2", "detail-title", row.program)
+    );
+
+    const tags = el("div", "flex");
+
+    if (row.okso) tags.append(el("span", "badge", "ОКСО " + row.okso));
+    if (row.form) tags.append(el("span", "badge", row.form));
+
+    tags.append(sourceBadge(row));
+    header.append(tags);
+    container.append(header);
+
+    const scores = el("section", "detail-block");
+
+    scores.append(
+        el("h3", "", STATUS[result.status]),
+        el("p", "muted", result.reason),
+        el("p", "", "Проходной балл: " + (row.min_score || "Не указан"))
+    );
+
+    if (!state.noScores) {
+        scores.append(
+            el("p", "cyan", "Зачтённая сумма: " + result.sum)
+        );
+
+        if (result.delta !== null) {
+            scores.append(el(
+                "p",
+                result.delta >= 0 ? "green" : "amber",
+                "Разница: " + formatDelta(result.delta)
+            ));
+        }
+    }
+
+    container.append(scores);
+
+    const subjects = el("section", "detail-block");
+
+    subjects.append(
+        el("h3", "", "Вступительные испытания"),
+        el("p", "muted", row.subjects || "Не указаны")
+    );
+
+    row.slots.forEach((slot, i) => {
+        const match = result.matches[i];
+
+        subjects.append(el(
+            "div",
+            match ? "green" : "amber",
+            "\n" + (match ? "✓ " : "⚠ ") + slot.raw + " → " +
+            (
+                match
+                    ? subjectName(match.key) +
+                        (state.noScores ? "" : ` · ${match.score}`)
+                    : "Не закрыто / требуется проверка"
+            )
+        ));
+    });
+
+    container.append(subjects);
+
+    const description = el("section", "detail-block");
+    description.append(el("h3", "", "О направлении · ИИ-профориентатор"));
+
+    const blocks = row.description
+        .split("•")
+        .map(value => value.trim())
+        .filter(Boolean);
+
+    if (!blocks.length) {
+        description.append(el(
+            "p", "muted",
+            "Описание отсутствует в источнике."
+        ));
+    }
+
+    for (const block of blocks) {
+        description.append(el("div", "detail-block", block));
+    }
+
+    description.append(el(
+        "small", "muted",
+        "\nОписание структурировано из данных таблицы без генерации текста."
+    ));
+
+    container.append(description);
+
+    const verification = el("section", "detail-block");
+
+    verification.append(
+        el("h3", "", "Верификация данных"),
+        sourceBadge(row),
+        el("p", "muted",
+            "\nОбновлено: " + (row.last_updated || "Не указано")
+        ),
+        el("p", "muted",
+            "Источник предметов: " + (row.subjects_source || "Не указан")
+        ),
+        el("p", "muted",
+            "Источник описания: " + (row.description_source || "Не указан")
+        ),
+        el("p", row.review ? "amber" : "muted",
+            "needs_review: " + (row.needs_review || "Не указано")
+        )
+    );
+
+    if (row.notes) {
+        verification.append(el("p", "amber", "\n" + row.notes));
+    }
+
+    const url = validURL(row.source_url);
+
+    if (url) {
+        const link = el(
+            "a", "link-button",
+            normalize(row.subjects_source) === "site"
+                ? "↗ Открыть официальный источник"
+                : "↗ Открыть источник из таблицы"
+        );
+
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        verification.append(link);
+    } else {
+        verification.append(el(
+            "p", "muted", "\nКорректная ссылка не указана."
+        ));
+    }
+
+    container.append(verification);
+
+    const actions = el("div", "detail-actions");
+    actions.append(createPortfolioButton(id));
+
+    container.append(actions);
+}
+
+/* ------------------------------------------------------------
+   ПОРТФЕЛЬ ПРИОРИТЕТОВ
+------------------------------------------------------------ */
+
+function savePortfolio() {
+    safeStorage.set(
+        "ege-portfolio-v1",
+        JSON.stringify(state.portfolio)
+    );
+
+    updatePortfolioCount();
+}
+
+function updatePortfolioCount() {
+    $("portfolioCount").textContent = `${state.portfolio.length}/5`;
+    $("simCount").textContent = `${state.portfolio.length} / 5`;
+}
+
+function togglePortfolio(id) {
+    if (state.simulation.running) return;
+
+    if (state.portfolio.includes(id)) {
+        state.portfolio = state.portfolio.filter(item => item !== id);
+        toast("Программа удалена из портфеля.");
+        tone(360);
+    } else {
+        if (state.portfolio.length >= 5) {
+            toast("В портфеле может быть не более пяти программ.");
+            return;
+        }
+
+        state.portfolio.push(id);
+        toast("Добавлено в портфель приоритетов.");
+        tone(790);
+    }
+
+    resetSimulation();
+    savePortfolio();
+    renderCatalog();
+    renderSimulation();
+
+    if ($("detailDialog").open) renderDetails(id);
+}
+
+function movePriority(from, to) {
+    if (
+        state.simulation.running ||
+        from < 0 ||
+        to < 0 ||
+        from >= state.portfolio.length ||
+        to >= state.portfolio.length ||
+        from === to
+    ) return;
+
+    const [item] = state.portfolio.splice(from, 1);
+    state.portfolio.splice(to, 0, item);
+
+    resetSimulation();
+    savePortfolio();
+    renderSimulation();
+    tone(540);
+}
+
+let draggedPriority = null;
+
+function simulationEligible(result) {
+    return Boolean(
+        result &&
+        result.standard &&
+        result.full &&
+        !result.row.invalidThreshold &&
+        result.row.threshold !== null &&
+        !state.noScores
+    );
+}
+
+function renderSimulation() {
+    const sim = state.simulation;
+    const container = $("portfolio");
+
+    container.replaceChildren();
+    updatePortfolioCount();
+
+    if (!state.portfolio.length) {
+        container.append(el(
+            "div", "empty",
+            "Портфель пока пуст. Добавьте до пяти программ из каталога."
+        ));
+    }
+
+    state.portfolio.forEach((id, index) => {
+        const row = getRow(id);
+        const result = state.analysis.get(id);
+
+        if (!row || !result) return;
+
+        let className = "sim-card";
+
+        if (sim.admitted === id) className += " admitted";
+        if (sim.lost === id) className += " lost";
+
+        const card = el("div", className);
+        card.draggable = !sim.running;
+
+        card.addEventListener("dragstart", event => {
+            draggedPriority = index;
+            event.dataTransfer.setData("text/plain", String(index));
+            event.dataTransfer.effectAllowed = "move";
+        });
+
+        card.addEventListener("dragover", event => {
+            if (!sim.running) event.preventDefault();
+        });
+
+        card.addEventListener("drop", event => {
+            event.preventDefault();
+
+            if (draggedPriority !== null) {
+                movePriority(draggedPriority, index);
+                draggedPriority = null;
+            }
+        });
+
+        card.addEventListener("dragend", () => {
+            draggedPriority = null;
+        });
+
+        const rank = el("div", "priority", index + 1);
+        const info = el("div");
+
+        const title = button(
+            row.program,
+            () => openDetails(id),
+            "icon"
+        );
+
+        title.style.textAlign = "left";
+        title.style.padding = "5px 0";
+        title.style.background = "transparent";
+        title.style.border = "none";
+
+        info.append(
+            el("div", "cyan", row.university),
+            title,
+            el("div", "muted",
+                state.noScores
+                    ? "Включён режим без баллов"
+                    : `Ваша зачтённая сумма: ${result.sum}`
+            )
+        );
+
+        if (sim.admitted === id) {
+            info.append(el(
+                "div", "green",
+                sim.finished
+                    ? "✓ Итоговое зачисление в модели"
+                    : "✓ Сейчас проходите"
+            ));
+        } else if (!simulationEligible(result)) {
+            info.append(el("div", "amber", "Ручная проверка"));
+        } else if (sim.thresholds.has(id)) {
+            const difference = result.sum - sim.thresholds.get(id);
+
+            info.append(el(
+                "div",
+                difference >= 0 ? "green" : "red",
+                "Запас: " + formatDelta(difference)
+            ));
+        }
+
+        const score = el("div", "program-score");
+
+        score.append(
+            el("strong", "cyan",
+                sim.thresholds.has(id)
+                    ? sim.thresholds.get(id)
+                    : row.min_score || "—"
+            ),
+            el("small", "", sim.thresholds.has(id)
+                ? "Порог модели"
+                : "min_score"
+            )
+        );
+
+        if (sim.applications.has(id)) {
+            score.append(el(
+                "small", "",
+                "Оригиналов: " + sim.applications.get(id)
+            ));
+        }
+
+        const controls = el("div", "flex");
+
+        const up = button("↑", () => movePriority(index, index - 1), "icon");
+
+        const down = button(
+            "↓",
+            () => movePriority(index, index + 1),
+            "icon"
+        );
+
+        const remove = button(
+            "✕",
+            () => togglePortfolio(id),
+            "icon danger"
+        );
+
+        up.disabled = sim.running || index === 0;
+        down.disabled = sim.running || index === state.portfolio.length - 1;
+        remove.disabled = sim.running;
+
+        controls.append(up, down, remove);
+
+        card.append(rank, info, score, controls);
+        container.append(card);
+    });
+
+    const hasEligible = state.portfolio.some(id =>
+        simulationEligible(state.analysis.get(id))
+    );
+
+    $("startSimulation").disabled = sim.running || !hasEligible;
+    $("stopSimulation").disabled = !sim.running;
+
+    $("clearPortfolio").disabled =
+        sim.running || state.portfolio.length === 0;
+
+    if (!sim.running && sim.day < 0) {
+        $("simResult").textContent = state.noScores
+            ? "Укажите баллы ЕГЭ, чтобы провести симуляцию."
+            : state.portfolio.length && !hasEligible
+                ? "Нет программ с закрытыми предметами и числовым порогом."
+                : "";
+    }
+}
+
+/* ------------------------------------------------------------
+   СИМУЛЯТОР ПРИЁМНОЙ КАМПАНИИ
+------------------------------------------------------------ */
+
+function resetSimulation() {
+    const sim = state.simulation;
+
+    clearInterval(sim.timer);
+
+    sim.running = false;
+    sim.timer = null;
+    sim.day = -1;
+    sim.finished = false;
+    sim.admitted = null;
+    sim.lost = null;
+
+    sim.thresholds.clear();
+    sim.shifts.clear();
+    sim.applications.clear();
+
+    $("simDate").textContent = "20 июня";
+    $("simStatus").textContent = "Ожидание запуска";
+    $("simProgress").value = 0;
+    $("simResult").textContent = "";
+    $("simLog").textContent = "Симуляция ещё не запущена.";
+
+    renderSimulation();
+}
+
+function logEvent(text, className = "") {
+    const node = el("div", "log-entry " + className, text);
+
+    $("simLog").prepend(node);
+
+    while ($("simLog").children.length > 70) {
+        $("simLog").lastElementChild.remove();
+    }
+}
+
+function simulationDate(day) {
+    const date = new Date(Date.UTC(2025, 5, 20 + day));
+
+    return new Intl.DateTimeFormat("ru-RU", {
+        day: "numeric",
+        month: "long",
+        timeZone: "UTC"
+    }).format(date);
+}
+
+function startSimulation() {
+    if (state.simulation.running) return;
+
+    const eligible = state.portfolio.filter(id =>
+        simulationEligible(state.analysis.get(id))
+    );
+
+    if (!eligible.length) {
+        toast("Для запуска нужны предметы, баллы и числовой min_score.");
+        return;
+    }
+
+    resetSimulation();
+
+    const sim = state.simulation;
+
+    sim.running = true;
+    $("simLog").replaceChildren();
+
+    for (const id of eligible) {
+        sim.shifts.set(id, (Math.random() - .5) * 10);
+        sim.applications.set(id, 0);
+    }
+
+    $("simStatus").textContent = "Идёт приём документов";
+    $("simResult").textContent = "Начало приёмной кампании.";
+
+    logEvent("20 июня · Начался приём документов.", "cyan");
+
+    renderCatalog();
+    tone(580);
+
+    simulationTick();
+
+    if (sim.running) {
+        sim.timer = setInterval(simulationTick, 430);
+    }
+}
+
+function simulationTick() {
+    const sim = state.simulation;
+
+    if (!sim.running) return;
+
+    sim.day++;
+
+    const day = sim.day;
+    const progress = day / 44;
+    const date = simulationDate(day);
+
+    $("simDate").textContent = date;
+    $("simProgress").value = day + 1;
+
+    sim.lost = null;
+
+    const oldAdmitted = sim.admitted;
+    let applicationsToday = 0;
+
+    for (const id of state.portfolio) {
+        const result = state.analysis.get(id);
+
+        if (!simulationEligible(result)) continue;
+
+        const base = result.row.threshold;
+
+        const newApplications = Math.floor(
+            Math.random() * (4 + progress * 14)
+        );
+
+        applicationsToday += newApplications;
+
+        sim.applications.set(
+            id,
+            (sim.applications.get(id) || 0) + newApplications
+        );
+
+        const previousShift = sim.shifts.get(id) || 0;
+        const volatility = 4 - progress * 2;
+
+        const randomShift =
+            previousShift * .78 +
+            (Math.random() - .5) * volatility * 2 +
+            (newApplications > 9 ? .8 : -.15);
+
+        sim.shifts.set(id, clamp(randomShift, -13, 13));
+
+        const trend = -13 * (1 - progress);
+
+        const threshold = Math.max(
+            0,
+            Math.round(base + trend + sim.shifts.get(id))
+        );
+
+        sim.thresholds.set(id, threshold);
+    }
+
+    sim.admitted = state.portfolio.find(id => {
+        const result = state.analysis.get(id);
+
+        return simulationEligible(result) &&
+            sim.thresholds.has(id) &&
+            result.sum >= sim.thresholds.get(id);
+    }) || null;
+
+    if (oldAdmitted !== sim.admitted) {
+        const oldIndex = state.portfolio.indexOf(oldAdmitted);
+        const newIndex = state.portfolio.indexOf(sim.admitted);
+
+        if (oldAdmitted && (newIndex === -1 || newIndex > oldIndex)) {
+            sim.lost = oldAdmitted;
+
+            logEvent(
+                `${date} · Вытеснение с приоритета №${oldIndex + 1}.`,
+                "red"
+            );
+
+            tone(220, .28, "triangle", .06);
+        }
+
+        if (sim.admitted) {
+            const row = getRow(sim.admitted);
+
+            logEvent(
+                `${date} · Переход на приоритет №${newIndex + 1}: ` +
+                `${row.university} — ${row.program}.`,
+                "green"
+            );
+
+            setTimeout(() => {
+                if (state.simulation.running) tone(760, .18);
+            }, 100);
+        } else if (oldAdmitted) {
+            logEvent(
+                `${date} · Пока не проходите ни по одному приоритету.`,
+                "amber"
+            );
+        }
+    }
+
+    if (day % 4 === 0) {
+        logEvent(
+            `${date} · В модели подано оригиналов за день: ` +
+            applicationsToday
+        );
+    }
+
+    $("simResult").textContent = sim.admitted
+        ? "Текущий приоритет: №" +
+            (state.portfolio.indexOf(sim.admitted) + 1) +
+            " · " + getRow(sim.admitted).university
+        : "Пока не проходите по доступным приоритетам.";
+
+    renderSimulation();
+
+    if (day >= 44) finishSimulation();
+}
+
+function finishSimulation() {
+    const sim = state.simulation;
+
+    clearInterval(sim.timer);
+
+    sim.running = false;
+    sim.finished = true;
+    sim.timer = null;
+
+    $("simStatus").textContent = "Кампания завершена";
+    $("simProgress").value = 45;
+
+    const result = $("simResult");
+    result.replaceChildren();
+
+    if (sim.admitted) {
+        const row = getRow(sim.admitted);
+        const analysis = state.analysis.get(sim.admitted);
+
+        const rank = state.portfolio.indexOf(sim.admitted) + 1;
+
+        result.append(
+            el("h2", "green", `🎉 Зачисление в модели · Приоритет №${rank}`),
+            el("p", "", row.university + " — " + row.program),
+            el("p", "muted",
+                `Ваши баллы: ${analysis.sum} · ` +
+                `Итоговый порог модели: ${sim.thresholds.get(row.id)}`
+            )
+        );
+
+        logEvent("3 августа · Итоговое зачисление в учебной модели.", "green");
+
+        tone(523, .2);
+        setTimeout(() => tone(659, .2), 160);
+        setTimeout(() => tone(784, .35), 320);
+    } else {
+        result.append(
+            el("h2", "amber", "Нет зачисления в этой симуляции"),
+            el("p", "muted",
+                "Попробуйте изменить набор программ или баллы ЕГЭ."
+            )
+        );
+
+        logEvent("3 августа · Кампания завершена без зачисления.", "amber");
+        tone(250, .3, "triangle");
+    }
+
+    result.append(el(
+        "div", "notice",
+        "Результат рассчитан случайной учебной моделью и не гарантирует " +
+        "поступление в реальной приёмной кампании."
+    ));
+
+    renderSimulation();
+    renderCatalog();
+}
+
+function stopSimulation() {
+    const sim = state.simulation;
+
+    clearInterval(sim.timer);
+
+    sim.running = false;
+    sim.timer = null;
+
+    $("simStatus").textContent = "Остановлена";
+
+    logEvent("Симуляция остановлена пользователем.", "amber");
+
+    renderSimulation();
+    renderCatalog();
+}
+
+/* ------------------------------------------------------------
+   THREE.JS — ЛЕНИВАЯ ЗАГРУЗКА
+------------------------------------------------------------ */
+
+const galaxy = {
+    mode: null,
+    initializing: false,
+    scene: null,
+    camera: null,
+    renderer: null,
+    controls: null,
+    root: null,
+    planets: [],
+    clusters: [],
+    core: null,
+    labels: [],
+    animation: null,
+    flight: null,
+    selectedPlanet: null,
+    raycaster: null,
+    frame: null,
+    fallback: null,
+    lastTime: 0,
+    sizeObserver: null
+};
+
+function loadScript(url, timeout = 8500) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = url;
+        script.async = true;
+
+        const timer = setTimeout(() => {
+            script.remove();
+            reject(new Error("Тайм-аут загрузки библиотеки."));
+        }, timeout);
+
+        script.onload = () => {
+            clearTimeout(timer);
+            resolve();
+        };
+
+        script.onerror = () => {
+            clearTimeout(timer);
+            reject(new Error("Библиотека недоступна."));
+        };
+
+        document.head.append(script);
+    });
+}
+
+async function initGalaxy() {
+    if (galaxy.initializing) return;
+
+    if (galaxy.mode) {
+        updateGalaxy();
+        startGalaxyLoop();
+        return;
+    }
+
+    galaxy.initializing = true;
+
+    $("galaxyInfo").textContent = "Загрузка 3D-движка…";
+
+    try {
+        if (!window.THREE) {
+            await loadScript(
+                "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"
+            );
+        }
+
+        if (!window.THREE.OrbitControls) {
+            await loadScript(
+                "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"
+            );
+        }
+
+        createThreeScene();
+        galaxy.mode = "three";
+
+        $("galaxyInfo").textContent =
+            "Three.js · OrbitControls · Выберите планету для подлёта.";
+    } catch (error) {
+        if (galaxy.renderer) {
+            galaxy.renderer.domElement.remove();
+            galaxy.renderer.dispose();
+        }
+
+        createFallbackScene();
+
+        galaxy.mode = "canvas";
+
+        $("galaxyInfo").textContent =
+            "Автономная Canvas-галактика. Three.js или WebGL недоступны.";
+    } finally {
+        galaxy.initializing = false;
+        updateGalaxy();
+
+        if (state.tab === "galaxy") startGalaxyLoop();
+    }
+}
+
+function galaxyResults() {
+    return state.results.filter(result =>
+        !state.hideGray || rowColor(result) !== COLORS.other
+    );
+}
+
+function groupedGalaxyResults() {
+    const groups = new Map();
+
+    for (const result of galaxyResults()) {
+        const name = result.row.university;
+
+        if (!groups.has(name)) groups.set(name, []);
+        groups.get(name).push(result);
+    }
+
+    return [...groups.entries()];
+}
+
+function makeTextSprite(text, color = "#d9ecff", scale = 1) {
+    const T = window.THREE;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 160;
+
+    const context = canvas.getContext("2d");
+
+    context.font = "600 54px system-ui";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.shadowColor = "#000000";
+    context.shadowBlur = 15;
+    context.fillStyle = color;
+    context.fillText(text, 512, 80, 980);
+
+    const texture = new T.CanvasTexture(canvas);
+    texture.minFilter = T.LinearFilter;
+
+    const material = new T.SpriteMaterial({
+        map: texture,
+        transparent: true,
+        depthWrite: false
+    });
+
+    const sprite = new T.Sprite(material);
+    sprite.scale.set(6 * scale, .94 * scale, 1);
+
+    return sprite;
+}
+
+function makeGlow(color, size) {
+    const T = window.THREE;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 128;
+
+    const context = canvas.getContext("2d");
+    const gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
+
+    gradient.addColorStop(0, "#ffffff");
+    gradient.addColorStop(.22, color);
+    gradient.addColorStop(1, "rgba(0,0,0,0)");
+
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, 128, 128);
+
+    const texture = new T.CanvasTexture(canvas);
+
+    const sprite = new T.Sprite(new T.SpriteMaterial({
+        map: texture,
+        blending: T.AdditiveBlending,
+        transparent: true,
+        depthWrite: false,
+        opacity: .55
+    }));
+
+    sprite.scale.set(size, size, 1);
+
+    return sprite;
+}
+
+function createThreeScene() {
+    const T = window.THREE;
+    const container = $("galaxyScene");
+
+    const renderer = new T.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance"
+    });
+
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+
+    const scene = new T.Scene();
+
+    const camera = new T.PerspectiveCamera(
+        52,
+        container.clientWidth / container.clientHeight,
+        .1,
+        800
+    );
+
+    camera.position.set(0, 18, 28);
+
+    container.prepend(renderer.domElement);
+
+    const controls = new T.OrbitControls(camera, renderer.domElement);
+
+    controls.enableDamping = true;
+    controls.dampingFactor = .075;
+    controls.minDistance = 2;
+    controls.maxDistance = 150;
+    controls.enablePan = true;
+
+    scene.add(new T.AmbientLight(0xa4bfff, .75));
+
+    const light = new T.PointLight(0x57dfff, 2.7, 140);
+    light.position.set(0, 4, 0);
+    scene.add(light);
+
+    const stars = [];
+
+    for (let i = 0; i < 2800; i++) {
+        stars.push(
+            (Math.random() - .5) * 220,
+            (Math.random() - .5) * 180,
+            (Math.random() - .5) * 220
+        );
+    }
+
+    const geometry = new T.BufferGeometry();
+
+    geometry.setAttribute(
+        "position",
+        new T.Float32BufferAttribute(stars, 3)
+    );
+
+    scene.add(new T.Points(
+        geometry,
+        new T.PointsMaterial({
+            size: .15,
+            color: 0xb7d6ff,
+            transparent: true,
+            opacity: .72
+        })
+    ));
+
+    Object.assign(galaxy, {
+        renderer,
+        scene,
+        camera,
+        controls,
+        raycaster: new T.Raycaster()
+    });
+
+    let pointerStart = null;
+
+    renderer.domElement.addEventListener("pointerdown", event => {
+        pointerStart = {x: event.clientX, y: event.clientY};
+        galaxy.flight = null;
+    });
+
+    renderer.domElement.addEventListener("pointerup", event => {
+        if (!pointerStart) return;
+
+        const distance = Math.hypot(
+            event.clientX - pointerStart.x,
+            event.clientY - pointerStart.y
+        );
+
+        pointerStart = null;
+
+        if (distance > 6) return;
+
+        const hit = threeHit(event);
+
+        if (hit) flyToPlanet(hit);
+    });
+
+    renderer.domElement.addEventListener("pointermove", event => {
+        if (pointerStart || event.pointerType === "touch") return;
+
+        const hit = threeHit(event);
+
+        renderer.domElement.style.cursor = hit ? "pointer" : "grab";
+
+        if (hit) showTooltip(event, hit.userData.result);
+        else $("tooltip").hidden = true;
+    });
+
+    renderer.domElement.addEventListener("pointerleave", () => {
+        $("tooltip").hidden = true;
+    });
+
+    controls.addEventListener("start", () => {
+        galaxy.flight = null;
+    });
+
+    resizeGalaxy();
+}
+
+function threeHit(event) {
+    const T = window.THREE;
+
+    const rect = galaxy.renderer.domElement.getBoundingClientRect();
+
+    const pointer = new T.Vector2(
+        (event.clientX - rect.left) / rect.width * 2 - 1,
+        -(event.clientY - rect.top) / rect.height * 2 + 1
+    );
+
+    galaxy.raycaster.setFromCamera(pointer, galaxy.camera);
+
+    const hits = galaxy.raycaster.intersectObjects(galaxy.planets, false);
+    return hits.length ? hits[0].object : null;
+}
+
+function disposeObject(root) {
+    if (!root) return;
+
+    root.traverse(object => {
+        object.geometry?.dispose();
+
+        if (object.material) {
+            const materials = Array.isArray(object.material)
+                ? object.material
+                : [object.material];
+
+            for (const material of materials) {
+                material.map?.dispose();
+                material.dispose();
+            }
+        }
+    });
+
+    root.removeFromParent();
+}
+
+function rebuildThreeGalaxy() {
+    const T = window.THREE;
+
+    disposeObject(galaxy.root);
+
+    galaxy.flight = null;
+    galaxy.selectedPlanet = null;
+    galaxy.planets = [];
+    galaxy.clusters = [];
+    galaxy.labels = [];
+
+    const root = new T.Group();
+    galaxy.root = root;
+    galaxy.scene.add(root);
+
+    const core = new T.Mesh(
+        new T.IcosahedronGeometry(1.25, 3),
+        new T.MeshPhongMaterial({
+            color: 0x42dfff,
+            emissive: 0x176998,
+            shininess: 95,
+            flatShading: true
+        })
+    );
+
+    root.add(core);
+    galaxy.core = core;
+
+    const glow = makeGlow("#38bcff", 7.5);
+    root.add(glow);
+
+    const coreLabel = makeTextSprite(
+        state.noScores ? "БЕЗ БАЛЛОВ" : `Σ ${getTotal()}`,
+        "#8cf3ff",
+        1.1
+    );
+
+    coreLabel.position.set(0, 2.1, 0);
+    root.add(coreLabel);
+
+    const groups = groupedGalaxyResults();
+
+    groups.forEach(([university, results], index) => {
+        const radius = 5.8 + index * 1.65;
+
+        const orbitPoints = [];
+
+        for (let i = 0; i <= 128; i++) {
+            const angle = i / 128 * Math.PI * 2;
+
+            orbitPoints.push(new T.Vector3(
+                Math.cos(angle) * radius,
+                0,
+                Math.sin(angle) * radius
+            ));
+        }
+
+        const orbit = new T.Line(
+            new T.BufferGeometry().setFromPoints(orbitPoints),
+            new T.LineBasicMaterial({
+                color: 0x416999,
+                transparent: true,
+                opacity: .22
+            })
+        );
+
+        root.add(orbit);
+
+        const cluster = new T.Group();
+
+        const phase = index * 2.399963;
+        const speed = .025 + .022 / (index + 1);
+
+        cluster.userData = {radius, phase, speed};
+        galaxy.clusters.push(cluster);
+        root.add(cluster);
+
+        const label = makeTextSprite(university, "#b7d7ff", .88);
+        label.position.set(0, 1.55, 0);
+
+        cluster.add(label);
+
+        results.forEach((result, i) => {
+            const angle = i * 2.399963;
+            const localRadius = .48 + Math.sqrt(i) * .57;
+            const color = rowColor(result);
+
+            const planet = new T.Mesh(
+                new T.SphereGeometry(.35, 22, 16),
+                new T.MeshPhongMaterial({
+                    color: new T.Color(color),
+                    emissive: new T.Color(color).multiplyScalar(.47),
+                    shininess: 100,
+                    transparent: true,
+                    opacity: color === COLORS.other ? .55 : 1
+                })
+            );
+
+            planet.position.set(
+                Math.cos(angle) * localRadius,
+                Math.sin(i * 1.6) * .45,
+                Math.sin(angle) * localRadius
+            );
+
+            planet.userData.result = result;
+
+            if (color !== COLORS.other) {
+                planet.add(makeGlow(color, 1.25));
+            }
+
+            galaxy.planets.push(planet);
+            cluster.add(planet);
+        });
+    });
+
+    galaxy.scene.updateMatrixWorld(true);
+    resetGalaxyCamera();
+}
+
+function flyToPlanet(planet) {
+    const T = window.THREE;
+    const target = new T.Vector3();
+
+    planet.getWorldPosition(target);
+
+    const direction = galaxy.camera.position.clone()
+        .sub(target)
+        .normalize();
+
+    galaxy.selectedPlanet = planet;
+
+    galaxy.flight = {
+        from: galaxy.camera.position.clone(),
+        fromTarget: galaxy.controls.target.clone(),
+        to: target.clone().add(direction.multiplyScalar(3.9)),
+        target,
+        started: performance.now(),
+        id: planet.userData.result.row.id,
+        duration: 780
+    };
+
+    $("tooltip").hidden = true;
+    tone(450, .18);
+}
+
+function resetGalaxyCamera() {
+    if (galaxy.mode === "canvas") {
+        Object.assign(galaxy.fallback, {
+            zoom: 1,
+            rotation: 0,
+            focus: null
+        });
+        return;
+    }
+
+    if (!galaxy.camera || !galaxy.controls) return;
+
+    const T = window.THREE;
+    const count = groupedGalaxyResults().length;
+
+    const distance = Math.max(24, 12 + count * 2.8);
+    const aspect = Math.max(.35, galaxy.camera.aspect);
+
+    galaxy.flight = null;
+    galaxy.selectedPlanet = null;
+
+    galaxy.controls.target.copy(new T.Vector3(0, 0, 0));
+
+    galaxy.camera.position.set(
+        0,
+        distance * .60 / Math.min(1, aspect),
+        distance / Math.min(1, aspect)
+    );
+
+    galaxy.controls.maxDistance = Math.max(150, distance * 5);
+    galaxy.controls.update();
+}
+
+function renderThreeFrame(now, dt) {
+    const g = galaxy;
+
+    if (!g.root) return;
+
+    g.core.rotation.y += dt * .35;
+    g.core.rotation.x += dt * .12;
+
+    if (!g.flight && !g.selectedPlanet) {
+        for (const cluster of g.clusters) {
+            cluster.userData.phase += cluster.userData.speed * dt;
+        }
+    }
+
+    for (const cluster of g.clusters) {
+        const {radius, phase} = cluster.userData;
+
+        cluster.position.set(
+            Math.cos(phase) * radius,
+            Math.sin(phase * 1.7) * .6,
+            Math.sin(phase) * radius
+        );
+    }
+
+    if (g.flight) {
+        const flight = g.flight;
+
+        const t = clamp((now - flight.started) / flight.duration, 0, 1);
+        const smooth = t * t * (3 - 2 * t);
+
+        g.camera.position.lerpVectors(flight.from, flight.to, smooth);
+
+        g.controls.target.lerpVectors(
+            flight.fromTarget, flight.target, smooth
+        );
+
+        if (t >= 1) {
+            g.flight = null;
+
+            if (getRow(flight.id)) openDetails(flight.id);
+        }
+    }
+
+    g.controls.update();
+    g.renderer.render(g.scene, g.camera);
+}
+
+/* ------------------------------------------------------------
+   АВТОНОМНАЯ CANVAS-ГАЛАКТИКА
+------------------------------------------------------------ */
+
+function createFallbackScene() {
+    const canvas = document.createElement("canvas");
+
+    $("galaxyScene").prepend(canvas);
+
+    const fallback = {
+        canvas,
+        context: canvas.getContext("2d"),
+        zoom: 1,
+        rotation: 0,
+        points: [],
+        focus: null,
+        pointer: null,
+        stars: Array.from({length: 270}, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            size: Math.random() * 1.5 + .25
+        }))
+    };
+
+    galaxy.fallback = fallback;
+
+    canvas.addEventListener("pointerdown", event => {
+        fallback.pointer = {
+            x: event.clientX,
+            y: event.clientY,
+            rotation: fallback.rotation
+        };
+
+        canvas.setPointerCapture(event.pointerId);
+    });
+
+    canvas.addEventListener("pointermove", event => {
+        if (fallback.pointer) {
+            fallback.rotation = fallback.pointer.rotation +
+                (event.clientX - fallback.pointer.x) / 160;
+            return;
+        }
+
+        const point = findFallbackPlanet(event);
+
+        if (point) showTooltip(event, point.result);
+        else $("tooltip").hidden = true;
+    });
+
+    canvas.addEventListener("pointerup", event => {
+        const start = fallback.pointer;
+
+        fallback.pointer = null;
+
+        if (!start) return;
+
+        if (Math.hypot(
+            event.clientX - start.x,
+            event.clientY - start.y
+        ) > 6) return;
+
+        const point = findFallbackPlanet(event);
+
+        if (point) openDetails(point.result.row.id);
+    });
+
+    canvas.addEventListener("pointercancel", () => {
+        fallback.pointer = null;
+    });
+
+    canvas.addEventListener("pointerleave", () => {
+        $("tooltip").hidden = true;
+    });
+
+    canvas.addEventListener("wheel", event => {
+        event.preventDefault();
+
+        fallback.zoom = clamp(
+            fallback.zoom * Math.exp(-event.deltaY * .001),
+            .55,
+            3.3
+        );
+    }, {passive: false});
+
+    $("galaxyCaption").textContent =
+        "Автономный режим · Перетаскивайте для вращения · Нажмите на планету";
+
+    resizeGalaxy();
+}
+
+function findFallbackPlanet(event) {
+    const g = galaxy.fallback;
+    const rect = g.canvas.getBoundingClientRect();
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    return g.points.find(point =>
+        Math.hypot(point.x - x, point.y - y) < 13
+    );
+}
+
+function renderFallbackFrame(now, dt) {
+    const g = galaxy.fallback;
+    const context = g.context;
+
+    const width = g.canvas.clientWidth;
+    const height = g.canvas.clientHeight;
+
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    context.clearRect(0, 0, width, height);
+
+    const cx = width / 2;
+    const cy = height / 2;
+
+    for (const star of g.stars) {
+        context.fillStyle = "#adcfff85";
+        context.fillRect(
+            star.x * width,
+            star.y * height,
+            star.size,
+            star.size
+        );
+    }
+
+    if (!g.pointer) g.rotation += dt * .055;
+
+    const groups = groupedGalaxyResults();
+    const base = Math.min(width, height) * .44 * g.zoom;
+
+    g.points = [];
+
+    groups.forEach(([name, results], index) => {
+        const r = base * (.31 + .64 * (index + 1) /
+            Math.max(1, groups.length));
+
+        context.strokeStyle = "#7399df30";
+        context.beginPath();
+        context.ellipse(cx, cy, r, r * .72, 0, 0, Math.PI * 2);
+        context.stroke();
+
+        const a = g.rotation / (1 + index * .08) + index * 2.399963;
+
+        const x = cx + Math.cos(a) * r;
+        const y = cy + Math.sin(a) * r * .72;
+
+        const depth = .88 + .20 * Math.sin(a);
+
+        context.font = "11px system-ui";
+        context.textAlign = "center";
+        context.fillStyle = "#bdd7ff";
+        context.fillText(name, x, y - 24, 140);
+
+        results.forEach((result, i) => {
+            const angle = i * 2.399963;
+            const rr = 8 + Math.sqrt(i) * 10;
+
+            const px = x + Math.cos(angle) * rr;
+            const py = y + Math.sin(angle) * rr * .8;
+
+            const color = rowColor(result);
+
+            context.save();
+            context.fillStyle = color;
+            context.shadowColor = color;
+            context.shadowBlur = 13;
+            context.beginPath();
+            context.arc(px, py, 6.4 * depth, 0, Math.PI * 2);
+            context.fill();
+            context.restore();
+
+            g.points.push({x: px, y: py, result});
+        });
+    });
+
+    const core = context.createRadialGradient(cx, cy, 0, cx, cy, 55);
+
+    core.addColorStop(0, "#c2faff");
+    core.addColorStop(.22, "#42cfff");
+    core.addColorStop(.45, "#2c83f5a0");
+    core.addColorStop(1, "#2c83f500");
+
+    context.fillStyle = core;
+    context.beginPath();
+    context.arc(cx, cy, 55, 0, Math.PI * 2);
+    context.fill();
+
+    context.textAlign = "center";
+    context.fillStyle = "#ffffff";
+    context.font = "bold 17px system-ui";
+    context.fillText(
+        state.noScores ? "ЕГЭ" : "Σ " + getTotal(),
+        cx,
+        cy + 5
+    );
+}
+
+function resizeGalaxy() {
+    const container = $("galaxyScene");
+
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    if (!width || !height) return;
+
+    if (galaxy.renderer && galaxy.mode !== "canvas") {
+        galaxy.renderer.setSize(width, height, false);
+        galaxy.camera.aspect = width / height;
+        galaxy.camera.updateProjectionMatrix();
+    }
+
+    if (galaxy.fallback) {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+
+        galaxy.fallback.canvas.width = width * dpr;
+        galaxy.fallback.canvas.height = height * dpr;
+    }
+}
+
+function updateGalaxy() {
+    if (!galaxy.mode) return;
+
+    if (galaxy.mode === "three") rebuildThreeGalaxy();
+
+    resizeGalaxy();
+}
+
+function startGalaxyLoop() {
+    if (galaxy.frame || !galaxy.mode) return;
+
+    galaxy.lastTime = performance.now();
+
+    function frame(now) {
+        galaxy.frame = null;
+
+        if (state.tab !== "galaxy") return;
+
+        const dt = Math.min(.05, (now - galaxy.lastTime) / 1000);
+        galaxy.lastTime = now;
+
+        if (galaxy.mode === "three") renderThreeFrame(now, dt);
+        else renderFallbackFrame(now, dt);
+
+        galaxy.frame = requestAnimationFrame(frame);
+    }
+
+    galaxy.frame = requestAnimationFrame(frame);
+}
+
+/* ------------------------------------------------------------
+   НАВИГАЦИЯ И СОБЫТИЯ
+------------------------------------------------------------ */
+
+function selectTab(name) {
+    state.tab = name;
+
+    document.querySelectorAll("[data-tab]").forEach(node => {
+        node.classList.toggle("active", node.dataset.tab === name);
+    });
+
+    for (const tab of ["radar", "galaxy", "simulator"]) {
+        $("tab-" + tab).hidden = tab !== name;
+    }
+
+    $("tooltip").hidden = true;
+
+    if (name === "radar") requestRadar();
+    if (name === "galaxy") initGalaxy();
+    if (name === "simulator") renderSimulation();
+
+    tone(470, .08);
+}
+
+document.querySelectorAll("[data-tab]").forEach(node => {
+    node.addEventListener("click", () => selectTab(node.dataset.tab));
+});
+
+$("collapseControls").addEventListener("click", () => {
+    const body = $("controlBody");
+    body.hidden = !body.hidden;
+
+    $("collapseControls").textContent = body.hidden
+        ? "Настроить ↓"
+        : "Свернуть ↑";
+});
+
+$("noScores").addEventListener("change", event => {
+    invalidateSimulation();
+
+    state.noScores = event.target.checked;
+
+    renderSubjects();
+    recompute(false);
+});
+
+$("formFilter").addEventListener("change", event => {
+    state.form = event.target.value;
+    recompute(false);
+});
+
+$("search").addEventListener("input", event => {
+    state.query = event.target.value;
+    recompute(false);
+});
+
+$("hideReview").addEventListener("change", event => {
+    state.hideReview = event.target.checked;
+    recompute(false);
+});
+
+$("showMissing").addEventListener("change", event => {
+    state.showMissing = event.target.checked;
+    recompute(false);
+});
+
+$("sort").addEventListener("change", event => {
+    state.sort = event.target.value;
+    renderCatalog();
+});
+
+$("resetFilters").addEventListener("click", () => {
+    state.form = "любая";
+    state.universities.clear();
+    state.query = "";
+    state.hideReview = false;
+    state.showMissing = false;
+
+    $("formFilter").value = "любая";
+    $("search").value = "";
+    $("hideReview").checked = false;
+    $("showMissing").checked = false;
+
+    renderUniversities();
+    recompute(false);
+});
+
+$("addSubject").addEventListener("click", () => {
+    renderWhatIf();
+    $("whatIfDialog").showModal();
+    tone(560);
+});
+
+$("whatIfScore").addEventListener("input", renderWhatIf);
+
+$("closeWhatIf").addEventListener("click", () => {
+    $("whatIfDialog").close();
+});
+
+$("closeDetail").addEventListener("click", () => {
+    $("detailDialog").close();
+});
+
+$("detailDialog").addEventListener("close", () => {
+    state.selectedId = null;
+    galaxy.selectedPlanet = null;
+});
+
+for (const dialog of [$("detailDialog"), $("whatIfDialog")]) {
+    dialog.addEventListener("click", event => {
+        if (event.target !== dialog) return;
+
+        const rect = dialog.getBoundingClientRect();
+
+        if (
+            event.clientX < rect.left ||
+            event.clientX > rect.right ||
+            event.clientY < rect.top ||
+            event.clientY > rect.bottom
+        ) {
+            dialog.close();
+        }
+    });
+}
+
+$("hideGray").addEventListener("change", event => {
+    state.hideGray = event.target.checked;
+    updateGalaxy();
+});
+
+$("resetCamera").addEventListener("click", resetGalaxyCamera);
+
+$("startSimulation").addEventListener("click", startSimulation);
+$("stopSimulation").addEventListener("click", stopSimulation);
+
+$("clearPortfolio").addEventListener("click", () => {
+    if (state.simulation.running) return;
+
+    state.portfolio = [];
+    savePortfolio();
+    resetSimulation();
+    renderCatalog();
+});
+
+$("importData").addEventListener("click", () => {
+    $("fileInput").click();
+});
+
+$("fileInput").addEventListener("change", event => {
+    loadLocal(event.target.files[0]);
+});
+
+$("refreshData").addEventListener("click", () => {
+    if (!state.sheetURL && state.rows.length && !state.demo) {
+        $("fileInput").click();
+        return;
+    }
+
+    loadRemote();
+});
+
+function updateMuteButton() {
+    $("muteButton").textContent = state.muted ? "🔇" : "🔊";
+
+    $("muteButton").title = state.muted
+        ? "Включить звук"
+        : "Выключить звук";
+}
+
+$("muteButton").addEventListener("click", () => {
+    state.muted = !state.muted;
+
+    safeStorage.set("ege-muted", state.muted ? "1" : "0");
+
+    updateMuteButton();
+
+    if (!state.muted) tone(600);
+});
+
+window.addEventListener("resize", () => {
+    requestRadar();
+    resizeGalaxy();
+});
+
+if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(() => {
+        requestRadar();
+        resizeGalaxy();
+    });
+
+    observer.observe($("galaxyScene"));
+    observer.observe($("radarCanvas").parentElement);
+
+    galaxy.sizeObserver = observer;
+}
+
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && state.tab === "galaxy") {
+        startGalaxyLoop();
+    }
+
+    if (document.hidden) {
+        $("tooltip").hidden = true;
+    }
+});
+
+/* ------------------------------------------------------------
+   ЗАПУСК
+------------------------------------------------------------ */
+
+readURLParameters();
+updateMuteButton();
+renderSubjects();
+renderStats();
+renderCatalog();
+renderSimulation();
+
+radar.displayed = getTotal();
+radar.target = getTotal();
+
+loadRemote();
+
+</script>
+</body>
+</html>
+```
